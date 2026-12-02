@@ -235,9 +235,9 @@
 					<Button {...props} variant="outline" size="sm">
 						<Columns3 class="size-4" aria-hidden="true" />
 						Columns
-						{#if hidden.length}<span class="text-muted-foreground"
-								>({columns.length - hidden.length}/{columns.length})</span
-							>{/if}
+						{#if hidden.length}<span class="text-muted-foreground">
+								({columns.length - hidden.length}/{columns.length})
+							</span>{/if}
 					</Button>
 				{/snippet}
 			</DropdownMenu.Trigger>
@@ -280,11 +280,11 @@
 								</Table.Cell>
 							{/if}
 							{#if showLeft}
-								<Table.Cell class="w-px"
-									><div class="flex items-center gap-1">
+								<Table.Cell class="w-px">
+									<div class="flex items-center gap-1">
 										{@render actions?.({ row: r })}
-									</div></Table.Cell
-								>
+									</div>
+								</Table.Cell>
 							{/if}
 							{#each visible as { column, index: c } (column.name)}
 								{@const cell = cellAt(r, c)}
@@ -325,11 +325,11 @@
 								</Table.Cell>
 							{/each}
 							{#if showRight}
-								<Table.Cell class="w-px"
-									><div class="flex items-center gap-1">
+								<Table.Cell class="w-px">
+									<div class="flex items-center gap-1">
 										{@render actions?.({ row: r })}
-									</div></Table.Cell
-								>
+									</div>
+								</Table.Cell>
 							{/if}
 						</Table.Row>
 					{/each}

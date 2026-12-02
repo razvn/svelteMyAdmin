@@ -130,9 +130,9 @@
 										{/each}
 									</NativeSelect>
 									{#if k < 2}
-										<span class="ms-2 text-xs text-muted-foreground"
-											>{k === 0 ? t('X axis') : t('Y axis')}</span
-										>
+										<span class="ms-2 text-xs text-muted-foreground">
+											{k === 0 ? t('X axis') : t('Y axis')}
+										</span>
 									{/if}
 								</Table.Cell>
 								{#if column}

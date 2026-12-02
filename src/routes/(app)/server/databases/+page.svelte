@@ -307,14 +307,17 @@
 						<Table.Row>
 							{#if data.dropAllowed}<Table.Head class="w-8"></Table.Head>{/if}
 							<Table.Head>{@render sortHeader('SCHEMA_NAME', N_('Database'))}</Table.Head>
-							<Table.Head
-								>{@render sortHeader('DEFAULT_COLLATION_NAME', N_('Collation'))}</Table.Head
-							>
+							<Table.Head>
+								{@render sortHeader('DEFAULT_COLLATION_NAME', N_('Collation'))}
+							</Table.Head>
 							{#if data.statistics}
 								{#each STAT_HEADERS as h (h.key)}
-									<Table.Head colspan={h.bytes ? 2 : 1} class={h.bytes ? 'text-center' : 'text-end'}
-										>{@render sortHeader(h.key, h.title)}</Table.Head
+									<Table.Head
+										colspan={h.bytes ? 2 : 1}
+										class={h.bytes ? 'text-center' : 'text-end'}
 									>
+										{@render sortHeader(h.key, h.title)}
+									</Table.Head>
 								{/each}
 							{/if}
 							<Table.Head class="text-end">{t('Action')}</Table.Head>
@@ -385,9 +388,9 @@
 								{#each STAT_HEADERS as h (h.key)}
 									{#if h.bytes}
 										{@const v = formatByteDown(data.totals[h.key], 3, 1)}
-										<Table.Cell class="pe-1 text-right font-semibold tabular-nums"
-											>{v?.[0]}</Table.Cell
-										>
+										<Table.Cell class="pe-1 text-right font-semibold tabular-nums">
+											{v?.[0]}
+										</Table.Cell>
 										<Table.Cell class="ps-0 text-muted-foreground">{v?.[1]}</Table.Cell>
 									{:else}
 										<Table.Cell class="text-right font-semibold tabular-nums">
@@ -409,9 +412,9 @@
 					{t(
 						'Note: Enabling the database statistics here might cause heavy traffic between the web server and the MySQL server.'
 					)}
-					<a href={href({ statistics: 1 })} class="font-medium underline"
-						>{t('Enable statistics')}</a
-					>
+					<a href={href({ statistics: 1 })} class="font-medium underline">
+						{t('Enable statistics')}
+					</a>
 				</AlertDescription>
 			</Alert>
 		{/if}

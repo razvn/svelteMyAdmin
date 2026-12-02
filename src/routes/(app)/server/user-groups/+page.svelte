@@ -46,8 +46,9 @@
 		{#snippet actions()}
 			<Button variant="outline" href="/server/privileges">{t('Back to user accounts')}</Button>
 			{#if data.state === 'ok'}
-				<Button href="/server/user-groups?add" data-testid="add-group">{t('Add user group')}</Button
-				>
+				<Button href="/server/user-groups?add" data-testid="add-group">
+					{t('Add user group')}
+				</Button>
 			{/if}
 		{/snippet}
 	</PageHeader>
@@ -63,16 +64,18 @@
 					class="text-primary underline"
 					href="https://docs.phpmyadmin.net/en/latest/config.html#cfg_Servers_usergroups"
 					target="_blank"
-					rel="noreferrer">{t('See the documentation')}</a
-				>.
+					rel="noreferrer"
+				>
+					{t('See the documentation')}
+				</a>.
 			</AlertDescription>
 		</Alert>
 	{:else if data.state === 'no-privileges'}
 		<Alert variant="destructive" role="alert">
 			<AlertTitle>{t('No Privileges')}</AlertTitle>
-			<AlertDescription
-				>{t('You do not have the privileges to manage user groups.')}</AlertDescription
-			>
+			<AlertDescription>
+				{t('You do not have the privileges to manage user groups.')}
+			</AlertDescription>
 		</Alert>
 	{:else}
 		{#if err}
@@ -80,16 +83,16 @@
 		{/if}
 		{#if form && 'saved' in form && form.saved}
 			<Alert variant="success" role="status" data-testid="group-saved">
-				<AlertDescription
-					>{t('The user group "{name}" was saved.', { name: form.saved })}</AlertDescription
-				>
+				<AlertDescription>
+					{t('The user group "{name}" was saved.', { name: form.saved })}
+				</AlertDescription>
 			</Alert>
 		{/if}
 		{#if form && 'deleted' in form && form.deleted}
 			<Alert variant="success" role="status" data-testid="group-deleted">
-				<AlertDescription
-					>{t('The user group "{name}" was deleted.', { name: form.deleted })}</AlertDescription
-				>
+				<AlertDescription>
+					{t('The user group "{name}" was deleted.', { name: form.deleted })}
+				</AlertDescription>
 			</Alert>
 		{/if}
 
@@ -154,9 +157,9 @@
 		{#if data.members}
 			<Card.Root data-testid="group-members">
 				<Card.Header>
-					<Card.Title
-						>{t("Users of '{group}' user group", { group: data.members.group })}</Card.Title
-					>
+					<Card.Title>
+						{t("Users of '{group}' user group", { group: data.members.group })}
+					</Card.Title>
 				</Card.Header>
 				<Card.Content>
 					{#if data.members.users.length === 0}
@@ -188,9 +191,9 @@
 						<Table.Row data-testid="group-row" data-group={g.name}>
 							<Table.Cell class="font-medium">{g.name}</Table.Cell>
 							{#each g.allowed as names, i (i)}
-								<Table.Cell class="max-w-xs text-xs whitespace-normal"
-									>{names.join(', ')}</Table.Cell
-								>
+								<Table.Cell class="max-w-xs text-xs whitespace-normal">
+									{names.join(', ')}
+								</Table.Cell>
 							{/each}
 							<Table.Cell class="text-end">
 								<div class="flex justify-end gap-1">

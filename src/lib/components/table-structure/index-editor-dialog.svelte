@@ -115,9 +115,9 @@
 <Dialog.Root bind:open>
 	<Dialog.Content class="max-h-[90vh] max-w-3xl overflow-y-auto" data-testid="index-editor">
 		<Dialog.Header>
-			<Dialog.Title
-				>{original ? t('Edit index {name}', { name: original.name }) : t('Add index')}</Dialog.Title
-			>
+			<Dialog.Title>
+				{original ? t('Edit index {name}', { name: original.name }) : t('Add index')}
+			</Dialog.Title>
 			<Dialog.Description>
 				{t(
 					'Table {table}. Choose the columns, in order; a sub-part limits how many characters are indexed.',
@@ -292,8 +292,9 @@
 			{/if}
 
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (open = false)}>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (open = false)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" disabled={busy || problem !== null}>{t('Save')}</Button>
 			</Dialog.Footer>
 		</form>

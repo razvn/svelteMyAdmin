@@ -419,9 +419,9 @@
 													<DropdownMenu.Separator />
 													<DropdownMenu.Item>
 														{#snippet child({ props })}
-															<a {...props} href={distinctHref(c.def.name)}
-																>{t('Distinct values')}</a
-															>
+															<a {...props} href={distinctHref(c.def.name)}>
+																{t('Distinct values')}
+															</a>
 														{/snippet}
 													</DropdownMenu.Item>
 												</DropdownMenu.Content>
@@ -518,9 +518,9 @@
 										: t('after')}
 							</Select.Trigger>
 							<Select.Content>
-								<Select.Item value="end" label={t('at end of table')}
-									>{t('at end of table')}</Select.Item
-								>
+								<Select.Item value="end" label={t('at end of table')}>
+									{t('at end of table')}
+								</Select.Item>
 								<Select.Item value="first" label={t('at beginning of table')}>
 									{t('at beginning of table')}
 								</Select.Item>
@@ -713,12 +713,12 @@
 			autocomplete="off"
 		/>
 		<Dialog.Footer>
-			<Button type="button" variant="outline" onclick={() => (renameOpen = false)}
-				>{t('Cancel')}</Button
-			>
-			<Button type="button" disabled={newName.trim() === ''} onclick={askRename}
-				>{t('Preview SQL')}</Button
-			>
+			<Button type="button" variant="outline" onclick={() => (renameOpen = false)}>
+				{t('Cancel')}
+			</Button>
+			<Button type="button" disabled={newName.trim() === ''} onclick={askRename}>
+				{t('Preview SQL')}
+			</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>

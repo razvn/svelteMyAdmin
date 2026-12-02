@@ -86,9 +86,9 @@
 	{/if}
 	<div class="flex items-center gap-2">
 		<Select.Root type="single" {name} bind:value>
-			<Select.Trigger {id} class="w-full min-w-0" bind:ref={triggerEl}
-				>{selectedLabel}</Select.Trigger
-			>
+			<Select.Trigger {id} class="w-full min-w-0" bind:ref={triggerEl}>
+				{selectedLabel}
+			</Select.Trigger>
 			<Select.Content>
 				{#each matches as s (s.index)}
 					<Select.Item value={String(s.index)} label={s.label}>{s.label}</Select.Item>

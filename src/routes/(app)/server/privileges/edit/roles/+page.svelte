@@ -142,9 +142,9 @@
 						<NativeSelect name="role" aria-label={t('Role')}>
 							<NativeSelectOption value="">{t('Select a role')}</NativeSelectOption>
 							{#each data.available as r (value({ name: r.name, host: r.host }))}
-								<NativeSelectOption value={value({ name: r.name, host: r.host })}
-									>{r.name}{r.host ? `@${r.host}` : ''}</NativeSelectOption
-								>
+								<NativeSelectOption value={value({ name: r.name, host: r.host })}>
+									{r.name}{r.host ? `@${r.host}` : ''}
+								</NativeSelectOption>
 							{/each}
 						</NativeSelect>
 						<div class="flex items-center gap-2">

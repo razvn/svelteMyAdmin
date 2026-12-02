@@ -57,13 +57,13 @@
 					<Table.Cell class="min-w-64 whitespace-normal text-muted-foreground">
 						{engine.comment}
 					</Table.Cell>
-					<Table.Cell
-						><Badge variant={yesNo(engine.transactions)}>{engine.transactions}</Badge></Table.Cell
-					>
+					<Table.Cell>
+						<Badge variant={yesNo(engine.transactions)}>{engine.transactions}</Badge>
+					</Table.Cell>
 					<Table.Cell><Badge variant={yesNo(engine.xa)}>{engine.xa}</Badge></Table.Cell>
-					<Table.Cell
-						><Badge variant={yesNo(engine.savepoints)}>{engine.savepoints}</Badge></Table.Cell
-					>
+					<Table.Cell>
+						<Badge variant={yesNo(engine.savepoints)}>{engine.savepoints}</Badge>
+					</Table.Cell>
 				</Table.Row>
 			{/each}
 		</Table.Body>

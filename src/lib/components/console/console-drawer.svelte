@@ -174,26 +174,30 @@
 								? 'bg-primary-soft text-primary'
 								: 'text-muted-foreground hover:bg-muted hover:text-foreground'
 						)}
-						onclick={() => cs.setTab(tab.id)}>{t(tab.label)}</button
+						onclick={() => cs.setTab(tab.id)}
 					>
+						{t(tab.label)}
+					</button>
 				{/each}
 			</div>
-			<span class="ms-3 truncate text-xs text-muted-foreground" data-testid="console-context"
-				>{t('Context:')} <span class="font-mono">{context}</span></span
-			>
+			<span class="ms-3 truncate text-xs text-muted-foreground" data-testid="console-context">
+				{t('Context:')} <span class="font-mono">{context}</span>
+			</span>
 			<div class="ms-auto flex items-center gap-1">
 				{#if cs.tab === 'console' && cs.runs.length}
-					<Button type="button" variant="ghost" size="sm" onclick={() => cs.clearRuns()}
-						>{t('Clear output')}</Button
-					>
+					<Button type="button" variant="ghost" size="sm" onclick={() => cs.clearRuns()}>
+						{t('Clear output')}
+					</Button>
 				{/if}
 				<Button
 					type="button"
 					variant="ghost"
 					size="icon-sm"
 					aria-label={t('Close console')}
-					onclick={() => cs.setOpen(false)}><X class="size-4" aria-hidden="true" /></Button
+					onclick={() => cs.setOpen(false)}
 				>
+					<X class="size-4" aria-hidden="true" />
+				</Button>
 			</div>
 		</div>
 
@@ -237,8 +241,10 @@
 																class={cn(
 																	'max-w-64 truncate px-2 py-1 font-mono',
 																	cell === null && 'text-muted-foreground italic'
-																)}>{cellText(cell)}</td
+																)}
 															>
+																{cellText(cell)}
+															</td>
 														{/each}
 													</tr>
 												{/each}

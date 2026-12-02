@@ -213,31 +213,37 @@
 			size="icon-sm"
 			aria-label={t('First page')}
 			disabled={busy || p.pos === 0}
-			onclick={() => goTo(0)}><ChevronsLeft class="size-4" aria-hidden="true" /></Button
+			onclick={() => goTo(0)}
 		>
+			<ChevronsLeft class="size-4" aria-hidden="true" />
+		</Button>
 		<Button
 			variant="outline"
 			size="icon-sm"
 			aria-label={t('Previous page')}
 			disabled={busy || p.pos === 0}
 			onclick={() => goTo(Math.max(0, p.pos - p.size))}
-			><ChevronLeft class="size-4" aria-hidden="true" /></Button
 		>
+			<ChevronLeft class="size-4" aria-hidden="true" />
+		</Button>
 		<Button
 			variant="outline"
 			size="icon-sm"
 			aria-label={t('Next page')}
 			disabled={busy || !p.hasMore}
 			onclick={() => goTo(p.pos + p.size)}
-			><ChevronRight class="size-4" aria-hidden="true" /></Button
 		>
+			<ChevronRight class="size-4" aria-hidden="true" />
+		</Button>
 		<Button
 			variant="outline"
 			size="icon-sm"
 			aria-label={t('Last page')}
 			disabled={busy || last === null || !p.hasMore}
-			onclick={() => goTo(last ?? 0)}><ChevronsRight class="size-4" aria-hidden="true" /></Button
+			onclick={() => goTo(last ?? 0)}
 		>
+			<ChevronsRight class="size-4" aria-hidden="true" />
+		</Button>
 	</div>
 {/snippet}
 
@@ -364,15 +370,17 @@
 					variant="outline"
 					size="sm"
 					disabled={busy}
-					onclick={() => refresh({ profiling: true })}>{t('Profiling')}</Button
+					onclick={() => refresh({ profiling: true })}
 				>
+					{t('Profiling')}
+				</Button>
 			{/if}
 			{#if statement.ok && statement.kind === 'select'}
 				<Button variant="outline" size="sm" href={exportHref}>{t('Export')}</Button>
 				{#if scope.level !== 'server'}
-					<Button variant="outline" size="sm" onclick={() => (viewOpen = true)}
-						>{t('Create view')}</Button
-					>
+					<Button variant="outline" size="sm" onclick={() => (viewOpen = true)}>
+						{t('Create view')}
+					</Button>
 				{/if}
 			{/if}
 			{#if gisHref}
@@ -427,18 +435,22 @@
 					<Button
 						variant={explained.format === 'traditional' ? 'secondary' : 'ghost'}
 						size="sm"
-						onclick={() => explain('traditional')}>{t('Table')}</Button
+						onclick={() => explain('traditional')}
 					>
+						{t('Table')}
+					</Button>
 					{#if settings.explainTree}
 						<Button
 							variant={explained.format === 'tree' ? 'secondary' : 'ghost'}
 							size="sm"
-							onclick={() => explain('tree')}>{t('Tree')}</Button
+							onclick={() => explain('tree')}
 						>
+							{t('Tree')}
+						</Button>
 					{/if}
-					<Button variant="ghost" size="sm" class="ms-auto" onclick={() => (explained = null)}
-						>{t('Close')}</Button
-					>
+					<Button variant="ghost" size="sm" class="ms-auto" onclick={() => (explained = null)}>
+						{t('Close')}
+					</Button>
 				</div>
 				{#if explained.result.ok}
 					{#if explained.format === 'tree'}
@@ -463,9 +475,9 @@
 				{#if statement.resultSets.length > 1}
 					<p class="px-4 pt-3 text-sm font-medium">
 						{t('Result set {n}', { n: k + 1 })}
-						<span class="font-normal text-muted-foreground"
-							>({tn('{n} row', '{n} rows', set.rows.length)})</span
-						>
+						<span class="font-normal text-muted-foreground">
+							({tn('{n} row', '{n} rows', set.rows.length)})
+						</span>
 					</p>
 				{/if}
 				{#if k === 0 && statement.pagination && (statement.pagination.pos > 0 || statement.pagination.hasMore)}
@@ -491,11 +503,9 @@
 	<AlertDialog.Content class="sm:max-w-xl">
 		<AlertDialog.Header>
 			<AlertDialog.Title>{t('Delete this row?')}</AlertDialog.Title>
-			<AlertDialog.Description
-				>{t(
-					'The following query will be executed. This cannot be undone.'
-				)}</AlertDialog.Description
-			>
+			<AlertDialog.Description>
+				{t('The following query will be executed. This cannot be undone.')}
+			</AlertDialog.Description>
 		</AlertDialog.Header>
 		<pre
 			class="max-h-60 overflow-auto rounded-lg bg-muted p-3 font-mono text-xs whitespace-pre-wrap">{deleteSql}</pre>
@@ -508,8 +518,10 @@
 				onclick={(e: MouseEvent) => {
 					e.preventDefault();
 					void confirmDelete();
-				}}>{t('Delete')}</AlertDialog.Action
+				}}
 			>
+				{t('Delete')}
+			</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>

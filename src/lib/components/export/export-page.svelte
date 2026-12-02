@@ -253,8 +253,10 @@
 				{t('Exporting the result of this query:')}
 				<code
 					class="mt-1 block font-mono text-xs break-all whitespace-pre-wrap"
-					data-testid="export-query">{data.sqlQuery}</code
+					data-testid="export-query"
 				>
+					{data.sqlQuery}
+				</code>
 			</AlertDescription>
 		</Alert>
 	{/if}
@@ -292,15 +294,15 @@
 				<RadioGroup name="quick_or_custom" bind:value={texts.quick_or_custom}>
 					<div class="flex items-center gap-2">
 						<RadioGroupItem value="quick" id="method_quick" />
-						<Label for="method_quick" class="font-normal"
-							>{t('Quick - display only the minimal options')}</Label
-						>
+						<Label for="method_quick" class="font-normal">
+							{t('Quick - display only the minimal options')}
+						</Label>
 					</div>
 					<div class="flex items-center gap-2">
 						<RadioGroupItem value="custom" id="method_custom" />
-						<Label for="method_custom" class="font-normal"
-							>{t('Custom - display all possible options')}</Label
-						>
+						<Label for="method_custom" class="font-normal">
+							{t('Custom - display all possible options')}
+						</Label>
 					</div>
 				</RadioGroup>
 			</Card.Content>
@@ -332,15 +334,15 @@
 								{/each}
 							</NativeSelect>
 						</div>
-						<Button type="button" variant="outline" disabled={!templateId} onclick={loadTemplate}
-							>{t('Load')}</Button
-						>
-						<Button type="button" variant="outline" disabled={!templateId} onclick={updateTemplate}
-							>{t('Update')}</Button
-						>
-						<Button type="button" variant="outline" disabled={!templateId} onclick={deleteTemplate}
-							>{t('Delete')}</Button
-						>
+						<Button type="button" variant="outline" disabled={!templateId} onclick={loadTemplate}>
+							{t('Load')}
+						</Button>
+						<Button type="button" variant="outline" disabled={!templateId} onclick={updateTemplate}>
+							{t('Update')}
+						</Button>
+						<Button type="button" variant="outline" disabled={!templateId} onclick={deleteTemplate}>
+							{t('Delete')}
+						</Button>
 					</div>
 				</Card.Content>
 			</Card.Root>
@@ -371,11 +373,13 @@
 							type="button"
 							variant="outline"
 							size="sm"
-							onclick={() => (selDbs = data.databases.map((d) => d.name))}>{t('Select all')}</Button
+							onclick={() => (selDbs = data.databases.map((d) => d.name))}
 						>
-						<Button type="button" variant="outline" size="sm" onclick={() => (selDbs = [])}
-							>{t('Unselect all')}</Button
-						>
+							{t('Select all')}
+						</Button>
+						<Button type="button" variant="outline" size="sm" onclick={() => (selDbs = [])}>
+							{t('Unselect all')}
+						</Button>
 					</div>
 					{#each data.databases as d (d.name)}
 						<div class="flex items-center gap-2">
@@ -401,22 +405,24 @@
 							variant="outline"
 							size="sm"
 							onclick={() => (selStructure = data.tables.map((tb) => tb.name))}
-							>{t('Select all structure')}</Button
 						>
-						<Button type="button" variant="outline" size="sm" onclick={() => (selStructure = [])}
-							>{t('Unselect all structure')}</Button
-						>
+							{t('Select all structure')}
+						</Button>
+						<Button type="button" variant="outline" size="sm" onclick={() => (selStructure = [])}>
+							{t('Unselect all structure')}
+						</Button>
 						<Button
 							type="button"
 							variant="outline"
 							size="sm"
 							onclick={() =>
 								(selData = data.tables.filter((tb) => tb.kind === 'table').map((tb) => tb.name))}
-							>{t('Select all data')}</Button
 						>
-						<Button type="button" variant="outline" size="sm" onclick={() => (selData = [])}
-							>{t('Unselect all data')}</Button
-						>
+							{t('Select all data')}
+						</Button>
+						<Button type="button" variant="outline" size="sm" onclick={() => (selData = [])}>
+							{t('Unselect all data')}
+						</Button>
 					</div>
 					<table class="w-full text-sm" data-testid="export-tables">
 						<thead>
@@ -545,9 +551,9 @@
 						value="something"
 						bind:checked={bools.remember_template}
 					/>
-					<Label for="remember_template" class="font-normal"
-						>{t('Use this for future exports')}</Label
-					>
+					<Label for="remember_template" class="font-normal">
+						{t('Use this for future exports')}
+					</Label>
 				</div>
 			</Card.Content>
 		</Card.Root>
@@ -578,11 +584,11 @@
 				{#if p.options.length}
 					{#each groups(p) as g (g.title)}
 						<Card.Root>
-							<Card.Header
-								><Card.Title
-									>{t('{format}: {title}', { format: t(p.label), title: g.title })}</Card.Title
-								></Card.Header
-							>
+							<Card.Header>
+								<Card.Title>
+									{t('{format}: {title}', { format: t(p.label), title: g.title })}
+								</Card.Title>
+							</Card.Header>
 							<Card.Content class="flex flex-col gap-3">
 								{#each g.options as o (o.name)}
 									{@render optionControl(p, o)}
@@ -604,13 +610,13 @@
 			<Card.Header><Card.Title>{t('Output')}</Card.Title></Card.Header>
 			<Card.Content class="flex flex-col gap-3">
 				{#if result.truncated}
-					<Alert
-						><AlertDescription
-							>{t(
+					<Alert>
+						<AlertDescription>
+							{t(
 								'The output was cut after a limit; use "Save output to a file" for the full export.'
-							)}</AlertDescription
-						></Alert
-					>
+							)}
+						</AlertDescription>
+					</Alert>
 				{/if}
 				<Textarea
 					readonly

@@ -250,9 +250,9 @@
 	{#if showIndex}
 		{#snippet indexField()}
 			<Select.Root type="single" value={col.index} onValueChange={setIndex}>
-				<Select.Trigger class="w-full" aria-label={t('Index')}
-					>{indexLabel(col.index)}</Select.Trigger
-				>
+				<Select.Trigger class="w-full" aria-label={t('Index')}>
+					{indexLabel(col.index)}
+				</Select.Trigger>
 				<Select.Content>
 					{#each INDEX_CHOICES as v (v)}
 						<Select.Item value={v} label={indexLabel(v)}>{indexLabel(v)}</Select.Item>

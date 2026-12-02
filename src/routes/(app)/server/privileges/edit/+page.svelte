@@ -25,16 +25,18 @@
 		title={t('Edit privileges: User account {account}', { account: title })}
 	>
 		{#snippet actions()}
-			<Button variant="outline" href="/server/privileges"><ArrowLeft /> {t('User accounts')}</Button
-			>
+			<Button variant="outline" href="/server/privileges">
+				<ArrowLeft />
+				{t('User accounts')}
+			</Button>
 		{/snippet}
 	</PageHeader>
 
 	{#if data.state === 'denied'}
 		<Alert variant="destructive" role="alert">
-			<AlertDescription
-				>{t('You do not have the privileges to administrate the users!')}</AlertDescription
-			>
+			<AlertDescription>
+				{t('You do not have the privileges to administrate the users!')}
+			</AlertDescription>
 		</Alert>
 	{:else if data.state === 'missing'}
 		<Alert variant="destructive" role="alert">
@@ -56,16 +58,16 @@
 		{/if}
 		{#if form && 'saved' in form && form.saved}
 			<Alert variant="success" role="status" data-testid="privileges-saved">
-				<AlertDescription
-					>{t('You have updated the privileges for {account}.', {
+				<AlertDescription>
+					{t('You have updated the privileges for {account}.', {
 						account: title
-					})}</AlertDescription
-				>
+					})}
+				</AlertDescription>
 			</Alert>
 		{:else if form && 'error' in form && form.error}
-			<Alert variant="destructive" role="alert"
-				><AlertDescription>{form.error}</AlertDescription></Alert
-			>
+			<Alert variant="destructive" role="alert">
+				<AlertDescription>{form.error}</AlertDescription>
+			</Alert>
 		{/if}
 		{#if form?.results}
 			<StatementList results={form.results} />

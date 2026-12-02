@@ -65,8 +65,10 @@
 			)}
 			<a
 				class="font-medium underline underline-offset-4"
-				href={resolve(bare('/server/check-relations'))}>{t('Find out why')}</a
-			>.
+				href={resolve(bare('/server/check-relations'))}
+			>
+				{t('Find out why')}
+			</a>.
 		</AlertDescription>
 	</Alert>
 {/if}
@@ -105,9 +107,9 @@
 <div class="grid items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
 	<Card.Root>
 		<Card.Header>
-			<Card.Title class="flex items-center gap-2"
-				><Settings class="size-4 text-primary" />{t('General settings')}</Card.Title
-			>
+			<Card.Title class="flex items-center gap-2">
+				<Settings class="size-4 text-primary" />{t('General settings')}
+			</Card.Title>
 		</Card.Header>
 		<Card.Content class="grid gap-4">
 			<CollationForm
@@ -130,9 +132,9 @@
 
 	<Card.Root>
 		<Card.Header>
-			<Card.Title class="flex items-center gap-2"
-				><Palette class="size-4 text-primary" />{t('Appearance settings')}</Card.Title
-			>
+			<Card.Title class="flex items-center gap-2">
+				<Palette class="size-4 text-primary" />{t('Appearance settings')}
+			</Card.Title>
 		</Card.Header>
 		<Card.Content>
 			<AppearanceSettings />
@@ -141,27 +143,27 @@
 
 	<Card.Root>
 		<Card.Header>
-			<Card.Title class="flex items-center gap-2"
-				><Server class="size-4 text-primary" />{t('Database server')}</Card.Title
-			>
+			<Card.Title class="flex items-center gap-2">
+				<Server class="size-4 text-primary" />{t('Database server')}
+			</Card.Title>
 		</Card.Header>
 		<Card.Content><InfoList rows={serverRows} /></Card.Content>
 	</Card.Root>
 
 	<Card.Root>
 		<Card.Header>
-			<Card.Title class="flex items-center gap-2"
-				><Monitor class="size-4 text-primary" />{t('Web server')}</Card.Title
-			>
+			<Card.Title class="flex items-center gap-2">
+				<Monitor class="size-4 text-primary" />{t('Web server')}
+			</Card.Title>
 		</Card.Header>
 		<Card.Content><InfoList rows={webRows} /></Card.Content>
 	</Card.Root>
 
 	<Card.Root>
 		<Card.Header>
-			<Card.Title class="flex items-center gap-2"
-				><Sparkles class="size-4 text-primary" />svelteMyAdmin</Card.Title
-			>
+			<Card.Title class="flex items-center gap-2">
+				<Sparkles class="size-4 text-primary" />svelteMyAdmin
+			</Card.Title>
 		</Card.Header>
 		<Card.Content class="grid gap-4">
 			<InfoList
@@ -174,8 +176,10 @@
 						class="font-medium text-primary underline-offset-4 hover:underline"
 						href="https://docs.phpmyadmin.net/en/latest/"
 						rel="noreferrer"
-						target="_blank">{t('phpMyAdmin documentation')}</a
+						target="_blank"
 					>
+						{t('phpMyAdmin documentation')}
+					</a>
 				</li>
 			</ul>
 		</Card.Content>

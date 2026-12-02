@@ -38,9 +38,9 @@
 
 	{#if data.denied}
 		<Alert variant="destructive" role="alert">
-			<AlertDescription
-				>{t("You don't have sufficient privileges to be here right now!")}</AlertDescription
-			>
+			<AlertDescription>
+				{t("You don't have sufficient privileges to be here right now!")}
+			</AlertDescription>
 		</Alert>
 	{:else}
 		{#if form && 'changed' in form && form.changed}
@@ -54,9 +54,9 @@
 				</AlertDescription>
 			</Alert>
 		{:else if form && 'error' in form && form.error}
-			<Alert variant="destructive" role="alert"
-				><AlertDescription>{form.error}</AlertDescription></Alert
-			>
+			<Alert variant="destructive" role="alert">
+				<AlertDescription>{form.error}</AlertDescription>
+			</Alert>
 		{/if}
 		{#if form && 'results' in form && form.results}
 			<StatementList results={form.results} />

@@ -285,11 +285,12 @@
 						{#if !data.isSystem}
 							<Select.Group>
 								<Select.GroupHeading>{t('Delete data or table')}</Select.GroupHeading>
-								<Select.Item value="empty" label={t(OP_LABELS.empty)}
-									>{t(OP_LABELS.empty)}</Select.Item
-								>
-								<Select.Item value="drop" label={t(OP_LABELS.drop)}>{t(OP_LABELS.drop)}</Select.Item
-								>
+								<Select.Item value="empty" label={t(OP_LABELS.empty)}>
+									{t(OP_LABELS.empty)}
+								</Select.Item>
+								<Select.Item value="drop" label={t(OP_LABELS.drop)}>
+									{t(OP_LABELS.drop)}
+								</Select.Item>
 							</Select.Group>
 						{/if}
 						<Select.Group>
@@ -374,9 +375,9 @@
 						<Table.Head>{@render sortHeader('collation', t('Collation'))}</Table.Head>
 						{#if data.showStats}
 							<Table.Head class="text-end">{@render sortHeader('size', t('Size'))}</Table.Head>
-							<Table.Head class="text-end"
-								>{@render sortHeader('overhead', t('Overhead'))}</Table.Head
-							>
+							<Table.Head class="text-end">
+								{@render sortHeader('overhead', t('Overhead'))}
+							</Table.Head>
 						{/if}
 						<Table.Head>{@render sortHeader('comment', t('Comment'))}</Table.Head>
 					</Table.Row>
@@ -474,8 +475,10 @@
 							{#if tbl.inUse}
 								<Table.Cell
 									colspan={data.showStats ? 6 : 4}
-									class="text-center text-muted-foreground">{t('in use')}</Table.Cell
+									class="text-center text-muted-foreground"
 								>
+									{t('in use')}
+								</Table.Cell>
 							{:else}
 								<Table.Cell class="text-end tabular-nums" data-testid="rows-{tbl.name}">
 									{#if tbl.rows === null}
@@ -486,8 +489,10 @@
 									{#if tbl.viewHint}
 										<span
 											class="text-muted-foreground"
-											title={t('This view has at least this number of rows.')}>*</span
+											title={t('This view has at least this number of rows.')}
 										>
+											*
+										</span>
 									{/if}
 								</Table.Cell>
 								<Table.Cell>
@@ -511,9 +516,9 @@
 										{:else}-{/if}
 									</Table.Cell>
 								{/if}
-								<Table.Cell class="whitespace-normal text-muted-foreground"
-									>{tbl.comment}</Table.Cell
-								>
+								<Table.Cell class="whitespace-normal text-muted-foreground">
+									{tbl.comment}
+								</Table.Cell>
 							{/if}
 						</Table.Row>
 					{/each}
@@ -693,8 +698,10 @@
 				onclick={() => {
 					dialogError = '';
 					previewForm?.requestSubmit();
-				}}>{t('Continue')}</Button
+				}}
 			>
+				{t('Continue')}
+			</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>
@@ -703,9 +710,9 @@
 <AlertDialog.Root bind:open={confirmOpen}>
 	<AlertDialog.Content class="sm:max-w-xl">
 		<AlertDialog.Header>
-			<AlertDialog.Title
-				>{t('Do you really want to execute the following query?')}</AlertDialog.Title
-			>
+			<AlertDialog.Title>
+				{t('Do you really want to execute the following query?')}
+			</AlertDialog.Title>
 			<AlertDialog.Description>{t('This cannot be undone.')}</AlertDialog.Description>
 		</AlertDialog.Header>
 		<pre

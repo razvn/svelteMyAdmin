@@ -83,9 +83,9 @@
 	<Card.Header>
 		<Card.Title>{t('Information')}</Card.Title>
 		{#if stats.comment}
-			<Card.Description
-				>{t('Table comments: {comment}', { comment: stats.comment })}</Card.Description
-			>
+			<Card.Description>
+				{t('Table comments: {comment}', { comment: stats.comment })}
+			</Card.Description>
 		{/if}
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-5">

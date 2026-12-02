@@ -42,9 +42,9 @@
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>{t('Database')}</Card.Title>
-				<Card.Description
-					>{t('Choose the database whose tables you want to edit.')}</Card.Description
-				>
+				<Card.Description>
+					{t('Choose the database whose tables you want to edit.')}
+				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<form method="GET" class="flex flex-wrap items-center gap-2" data-testid="choose-database">
@@ -73,9 +73,9 @@
 
 			{#if data.isGrantUser}
 				<Card.Root>
-					<Card.Header
-						><Card.Title>{t('Add privileges on the following table')}</Card.Title></Card.Header
-					>
+					<Card.Header>
+						<Card.Title>{t('Add privileges on the following table')}</Card.Title>
+					</Card.Header>
 					<Card.Content>
 						<form method="GET" class="flex flex-wrap items-center gap-2" data-testid="choose-table">
 							<input type="hidden" name="username" value={data.account.user} />
@@ -120,9 +120,9 @@
 							<Card.Content class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 								{#each data.columnPrivilegeNames as priv (priv)}
 									<div class="grid gap-1.5">
-										<label for="col-{priv}" class="text-sm font-medium"
-											><code class="font-mono text-[13px]">{priv}</code></label
-										>
+										<label for="col-{priv}" class="text-sm font-medium">
+											<code class="font-mono text-[13px]">{priv}</code>
+										</label>
 										<select
 											id="col-{priv}"
 											name="col_{priv}"
@@ -132,9 +132,9 @@
 											class="w-full rounded-lg border border-input bg-background p-2 font-mono text-sm"
 										>
 											{#each editing.columns as c (c)}
-												<option value={c} selected={editing.columnPrivileges[priv]?.includes(c)}
-													>{c}</option
-												>
+												<option value={c} selected={editing.columnPrivileges[priv]?.includes(c)}>
+													{c}
+												</option>
 											{/each}
 										</select>
 									</div>

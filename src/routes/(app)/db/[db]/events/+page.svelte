@@ -162,9 +162,9 @@
 					</Badge>
 				</label>
 				{#if !data.scheduler.canToggle}
-					<span class="text-xs text-muted-foreground"
-						>{t('You cannot change it (needs SUPER).')}</span
-					>
+					<span class="text-xs text-muted-foreground">
+						{t('You cannot change it (needs SUPER).')}
+					</span>
 				{/if}
 			</div>
 			<div class="relative w-full max-w-xs">

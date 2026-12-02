@@ -108,9 +108,9 @@
 			{#each bookmarks as b (b.id)}
 				<li class="rounded-lg border px-2.5 py-1.5" data-testid="bookmark-item">
 					<div class="flex items-center gap-2">
-						<span class="min-w-0 flex-1 truncate text-sm font-medium" title={b.query}
-							>{b.label}</span
-						>
+						<span class="min-w-0 flex-1 truncate text-sm font-medium" title={b.query}>
+							{b.label}
+						</span>
 						{#if b.shared}<Badge variant="info">{t('Shared')}</Badge>{/if}
 						<Button
 							type="button"
@@ -118,16 +118,20 @@
 							size="icon-sm"
 							aria-label={t('Edit bookmark {label}', { label: b.label })}
 							title={t('Load into the editor')}
-							onclick={() => start(b, 'load')}><Pencil class="size-4" aria-hidden="true" /></Button
+							onclick={() => start(b, 'load')}
 						>
+							<Pencil class="size-4" aria-hidden="true" />
+						</Button>
 						<Button
 							type="button"
 							variant="ghost"
 							size="icon-sm"
 							aria-label={t('Run bookmark {label}', { label: b.label })}
 							title={t('Run')}
-							onclick={() => start(b, 'run')}><Play class="size-4" aria-hidden="true" /></Button
+							onclick={() => start(b, 'run')}
 						>
+							<Play class="size-4" aria-hidden="true" />
+						</Button>
 						<Button
 							type="button"
 							variant="ghost"
@@ -135,8 +139,10 @@
 							class="text-destructive hover:text-destructive"
 							aria-label={t('Delete bookmark {label}', { label: b.label })}
 							title={t('Delete')}
-							onclick={() => remove(b)}><Trash2 class="size-4" aria-hidden="true" /></Button
+							onclick={() => remove(b)}
 						>
+							<Trash2 class="size-4" aria-hidden="true" />
+						</Button>
 					</div>
 					{#if pending?.id === b.id}
 						<form
@@ -149,19 +155,19 @@
 						>
 							{#each values.keys() as i (i)}
 								<div class="flex items-center gap-2">
-									<Label class="w-24 shrink-0 font-mono text-xs" for="bm-{b.id}-var-{i}"
-										>{t('VARIABLE{n}', { n: i + 1 })}</Label
-									>
+									<Label class="w-24 shrink-0 font-mono text-xs" for="bm-{b.id}-var-{i}">
+										{t('VARIABLE{n}', { n: i + 1 })}
+									</Label>
 									<Input id="bm-{b.id}-var-{i}" class="h-8" bind:value={values[i]} />
 								</div>
 							{/each}
 							<div class="flex justify-end gap-2">
-								<Button type="button" variant="ghost" size="sm" onclick={() => (pending = null)}
-									>{t('Cancel')}</Button
-								>
-								<Button type="submit" size="sm"
-									>{pending.mode === 'run' ? t('Run') : t('Load')}</Button
-								>
+								<Button type="button" variant="ghost" size="sm" onclick={() => (pending = null)}>
+									{t('Cancel')}
+								</Button>
+								<Button type="submit" size="sm">
+									{pending.mode === 'run' ? t('Run') : t('Load')}
+								</Button>
 							</div>
 						</form>
 					{/if}

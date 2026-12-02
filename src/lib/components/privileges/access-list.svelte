@@ -84,8 +84,9 @@
 						{#each rows as r, i (i)}
 							<Table.Row data-testid="access-row" data-user={r.user} data-type={r.type}>
 								<Table.Cell class="font-medium">
-									{#if r.user === ''}<span class="text-destructive">{t('Any')}</span
-										>{:else}{r.user}{/if}
+									{#if r.user === ''}<span class="text-destructive">
+											{t('Any')}
+										</span>{:else}{r.user}{/if}
 								</Table.Cell>
 								<Table.Cell class="font-mono text-[13px]">{r.host}</Table.Cell>
 								<Table.Cell><Badge variant="info">{typeLabel(r)}</Badge></Table.Cell>

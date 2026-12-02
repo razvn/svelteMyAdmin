@@ -86,9 +86,9 @@
 						data-testid="history-item"
 						onclick={() => onload(e.sqlquery)}
 					>
-						<span class="line-clamp-2 font-mono text-xs break-all whitespace-pre-wrap"
-							>{e.sqlquery}</span
-						>
+						<span class="line-clamp-2 font-mono text-xs break-all whitespace-pre-wrap">
+							{e.sqlquery}
+						</span>
 						<span class="text-[11px] text-muted-foreground">
 							{#if e.db}{e.db}{e.table ? `.${e.table}` : ''} -{/if}
 							{e.timevalue}

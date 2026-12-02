@@ -56,8 +56,9 @@
 				</Select.Trigger>
 				<Select.Content>
 					{#each data.files as f (f.name)}
-						<Select.Item value={f.name} label={f.name}>{f.name} ({formatBytes(f.size)})</Select.Item
-						>
+						<Select.Item value={f.name} label={f.name}>
+							{f.name} ({formatBytes(f.size)})
+						</Select.Item>
 					{/each}
 				</Select.Content>
 			</Select.Root>
@@ -112,9 +113,9 @@
 					</Table.Row>
 				{:else}
 					<Table.Row>
-						<Table.Cell colspan={6} class="text-center text-muted-foreground"
-							>{t('No events.')}</Table.Cell
-						>
+						<Table.Cell colspan={6} class="text-center text-muted-foreground">
+							{t('No events.')}
+						</Table.Cell>
 					</Table.Row>
 				{/each}
 			</Table.Body>

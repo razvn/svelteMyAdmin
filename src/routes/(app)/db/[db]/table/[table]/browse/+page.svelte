@@ -151,8 +151,9 @@
 	>
 		{#snippet actions()}
 			{#if data.columns.some((c) => c.kind === 'geometry')}
-				<Button href="{tableBase}/gis" size="sm" variant="outline">{t('Visualize GIS data')}</Button
-				>
+				<Button href="{tableBase}/gis" size="sm" variant="outline">
+					{t('Visualize GIS data')}
+				</Button>
 			{/if}
 			{#if !data.isView}
 				<Button href="{tableBase}/insert" size="sm">
@@ -210,15 +211,19 @@
 						size="icon-sm"
 						aria-label={t('First page')}
 						disabled={data.page.prevPos === null}
-						onclick={() => goToPos(data.page.firstPos)}><ChevronsLeft class="size-4" /></Button
+						onclick={() => goToPos(data.page.firstPos)}
 					>
+						<ChevronsLeft class="size-4" />
+					</Button>
 					<Button
 						variant="outline"
 						size="icon-sm"
 						aria-label={t('Previous page')}
 						disabled={data.page.prevPos === null}
-						onclick={() => goToPos(data.page.prevPos ?? 0)}><ChevronLeft class="size-4" /></Button
+						onclick={() => goToPos(data.page.prevPos ?? 0)}
 					>
+						<ChevronLeft class="size-4" />
+					</Button>
 					<Select.Root
 						type="single"
 						value={String(data.page.page)}
@@ -229,9 +234,9 @@
 						</Select.Trigger>
 						<Select.Content class="max-h-72">
 							{#each pages as p (p)}
-								<Select.Item value={String(p)} label={t('Page {page}', { page: p })}
-									>{p}</Select.Item
-								>
+								<Select.Item value={String(p)} label={t('Page {page}', { page: p })}>
+									{p}
+								</Select.Item>
 							{/each}
 						</Select.Content>
 					</Select.Root>
@@ -240,15 +245,19 @@
 						size="icon-sm"
 						aria-label={t('Next page')}
 						disabled={data.page.nextPos === null}
-						onclick={() => goToPos(data.page.nextPos ?? 0)}><ChevronRight class="size-4" /></Button
+						onclick={() => goToPos(data.page.nextPos ?? 0)}
 					>
+						<ChevronRight class="size-4" />
+					</Button>
 					<Button
 						variant="outline"
 						size="icon-sm"
 						aria-label={t('Last page')}
 						disabled={data.page.nextPos === null}
-						onclick={() => goToPos(data.page.lastPos)}><ChevronsRight class="size-4" /></Button
+						onclick={() => goToPos(data.page.lastPos)}
 					>
+						<ChevronsRight class="size-4" />
+					</Button>
 				</div>
 
 				<Select.Root
@@ -261,9 +270,9 @@
 					</Select.Trigger>
 					<Select.Content>
 						{#each data.rowsOptions as n (n)}
-							<Select.Item value={String(n)} label={t('{n} rows', { n })}
-								>{t('{n} rows', { n })}</Select.Item
-							>
+							<Select.Item value={String(n)} label={t('{n} rows', { n })}>
+								{t('{n} rows', { n })}
+							</Select.Item>
 						{/each}
 						{#if data.showAllAllowed}
 							<Select.Item value="all" label={t('Show all')}>{t('Show all')}</Select.Item>
@@ -285,9 +294,9 @@
 				</span>
 				{#if data.filter}
 					<p class="font-medium">{t('No rows match the filter.')}</p>
-					<Button href={data.clearFilterHref} variant="outline" size="sm"
-						>{t('Clear filter')}</Button
-					>
+					<Button href={data.clearFilterHref} variant="outline" size="sm">
+						{t('Clear filter')}
+					</Button>
 				{:else}
 					<p class="font-medium">
 						{data.isView ? t('This view has no rows yet.') : t('This table has no rows yet.')}
@@ -347,38 +356,42 @@
 					class="flex flex-wrap items-center gap-2 border-t p-3 text-sm"
 					data-testid="with-selected"
 				>
-					<span class="text-muted-foreground"
-						>{t('With selected ({count}):', { count: selected.length })}</span
-					>
+					<span class="text-muted-foreground">
+						{t('With selected ({count}):', { count: selected.length })}
+					</span>
 					<Button
 						variant="outline"
 						size="sm"
 						href={selected.length ? editHref(selected) : undefined}
 						disabled={!selected.length}
-						><Pencil class="size-4" aria-hidden="true" />{t('Edit')}</Button
 					>
+						<Pencil class="size-4" aria-hidden="true" />{t('Edit')}
+					</Button>
 					<Button
 						variant="outline"
 						size="sm"
 						href={selected.length ? copyHref(selected) : undefined}
 						disabled={!selected.length}
-						><Copy class="size-4" aria-hidden="true" />{t('Copy')}</Button
 					>
+						<Copy class="size-4" aria-hidden="true" />{t('Copy')}
+					</Button>
 					<Button
 						variant="outline"
 						size="sm"
 						class="text-destructive"
 						disabled={!selected.length}
 						onclick={() => askDelete(selected)}
-						><Trash2 class="size-4" aria-hidden="true" />{t('Delete')}</Button
 					>
+						<Trash2 class="size-4" aria-hidden="true" />{t('Delete')}
+					</Button>
 					<Button
 						variant="outline"
 						size="sm"
 						href={selected.length ? exportHref(selected) : undefined}
 						disabled={!selected.length}
-						><Download class="size-4" aria-hidden="true" />{t('Export')}</Button
 					>
+						<Download class="size-4" aria-hidden="true" />{t('Export')}
+					</Button>
 				</div>
 			{/if}
 		{/if}
@@ -410,16 +423,14 @@
 >
 	<AlertDialog.Content class="sm:max-w-xl">
 		<AlertDialog.Header>
-			<AlertDialog.Title
-				>{deleting?.length === 1
+			<AlertDialog.Title>
+				{deleting?.length === 1
 					? t('Delete this row?')
-					: t('Delete {n} rows?', { n: deleting?.length ?? 0 })}</AlertDialog.Title
-			>
-			<AlertDialog.Description
-				>{t(
-					'The following queries will be executed. This cannot be undone.'
-				)}</AlertDialog.Description
-			>
+					: t('Delete {n} rows?', { n: deleting?.length ?? 0 })}
+			</AlertDialog.Title>
+			<AlertDialog.Description>
+				{t('The following queries will be executed. This cannot be undone.')}
+			</AlertDialog.Description>
 		</AlertDialog.Header>
 		<pre
 			class="max-h-60 overflow-auto rounded-lg bg-muted p-3 font-mono text-xs whitespace-pre-wrap"

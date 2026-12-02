@@ -53,8 +53,10 @@
 		{t('Databases')}
 		<span
 			class="ms-auto rounded-full bg-muted px-1.5 text-[11px] leading-5 font-medium tracking-normal text-muted-foreground normal-case tabular-nums"
-			data-testid="db-count">{databases.length}</span
+			data-testid="db-count"
 		>
+			{databases.length}
+		</span>
 	</Sidebar.GroupLabel>
 	{#if showFilter}
 		<Sidebar.Input

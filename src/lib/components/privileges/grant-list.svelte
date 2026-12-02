@@ -55,8 +55,9 @@
 				{#each rows as row (row.name + '|' + (row.detail ?? ''))}
 					<Table.Row data-testid="grant-row" data-name={row.name}>
 						<Table.Cell class="font-mono text-[13px] font-medium">{row.name}</Table.Cell>
-						{#if headings[1]}<Table.Cell class="font-mono text-[13px]">{row.detail}</Table.Cell
-							>{/if}
+						{#if headings[1]}<Table.Cell class="font-mono text-[13px]">
+								{row.detail}
+							</Table.Cell>{/if}
 						<Table.Cell class="max-w-md whitespace-normal">
 							<code class="font-mono text-xs break-words">{row.summary}</code>
 						</Table.Cell>

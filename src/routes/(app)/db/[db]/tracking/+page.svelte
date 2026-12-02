@@ -45,9 +45,9 @@
 	/>
 
 	{#if message}
-		<Alert.Root role="status" data-testid="tracking-message"
-			><Alert.Title>{message}</Alert.Title></Alert.Root
-		>
+		<Alert.Root role="status" data-testid="tracking-message">
+			<Alert.Title>{message}</Alert.Title>
+		</Alert.Root>
 	{/if}
 	{#if error}
 		<Alert.Root variant="destructive" role="alert"><Alert.Title>{error}</Alert.Title></Alert.Root>

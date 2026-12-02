@@ -50,9 +50,9 @@
 		<Card.Header>
 			<Card.Title>{t('Possible performance issues')}</Card.Title>
 			<Card.Description class="flex flex-wrap gap-2">
-				<Badge variant={r.fired.length ? 'warning' : 'success'} data-testid="fired-count"
-					>{t('{n} fired', { n: r.fired.length })}</Badge
-				>
+				<Badge variant={r.fired.length ? 'warning' : 'success'} data-testid="fired-count">
+					{t('{n} fired', { n: r.fired.length })}
+				</Badge>
 				<Badge variant="muted">{t('{n} passed', { n: r.notfired.length })}</Badge>
 				<Badge variant="muted">{t('{n} not applicable', { n: r.unchecked.length })}</Badge>
 			</Card.Description>

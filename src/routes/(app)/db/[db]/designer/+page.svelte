@@ -439,8 +439,9 @@
 			<span class="mx-1 h-5 w-px bg-border"></span>
 			{@render tool(N_('Export schema'), FileDown, false, () => (exportOpen = true))}
 			{@render tool(N_('Help'), CircleHelp, false, () => (helpOpen = true))}
-			{#if saving}<span class="ms-auto px-2 text-xs text-muted-foreground">{t('Saving...')}</span
-				>{/if}
+			{#if saving}<span class="ms-auto px-2 text-xs text-muted-foreground">
+					{t('Saving...')}
+				</span>{/if}
 		</div>
 
 		<div
@@ -454,12 +455,12 @@
 				data-testid="designer-tables"
 			>
 				<div class="flex items-center justify-between border-b px-3 py-2">
-					<span class="text-sm font-semibold"
-						>{t('Tables ({shown}/{total})', {
+					<span class="text-sm font-semibold">
+						{t('Tables ({shown}/{total})', {
 							shown: shown.length,
 							total: data.tables.length
-						})}</span
-					>
+						})}
+					</span>
 					<div class="flex gap-1">
 						<Button variant="ghost" size="xs" onclick={() => setAll(true)}>{t('Add all')}</Button>
 						<Button variant="ghost" size="xs" onclick={() => setAll(false)}>{t('None')}</Button>
@@ -545,9 +546,9 @@
 			{/if}
 			{#if pageError}<p class="text-sm text-destructive" role="alert">{pageError}</p>{/if}
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (pageDialog = null)}
-					>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (pageDialog = null)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" variant={pageDialog === 'delete' ? 'destructive' : 'default'}>
 					{pageDialog === 'delete' ? t('Delete') : t('Save')}
 				</Button>
@@ -570,9 +571,9 @@
 			<div class="flex flex-col gap-2">
 				<Label for="rel-kind">{t('Type')}</Label>
 				<NativeSelect.Root id="rel-kind" bind:value={relKind} class="w-full">
-					<NativeSelect.Option value="fk"
-						>{t('Foreign key constraint (InnoDB)')}</NativeSelect.Option
-					>
+					<NativeSelect.Option value="fk">
+						{t('Foreign key constraint (InnoDB)')}
+					</NativeSelect.Option>
 					{#if data.storage.relation}
 						<NativeSelect.Option value="internal">{t('Internal relation')}</NativeSelect.Option>
 					{/if}
@@ -609,9 +610,9 @@
 			{/if}
 			{#if relError}<p class="text-sm text-destructive" role="alert">{relError}</p>{/if}
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (connect = null)}
-					>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (connect = null)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" disabled={relBusy}>{t('Create relation')}</Button>
 			</Dialog.Footer>
 		</form>
@@ -636,9 +637,9 @@
 		</p>
 		<Dialog.Footer>
 			<Button variant="outline" onclick={() => (selectedRelation = null)}>{t('Cancel')}</Button>
-			<Button variant="destructive" disabled={relBusy} onclick={removeRelation}
-				>{t('Delete relation')}</Button
-			>
+			<Button variant="destructive" disabled={relBusy} onclick={removeRelation}>
+				{t('Delete relation')}
+			</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>
@@ -730,12 +731,12 @@
 				</div>
 			{/if}
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (exportOpen = false)}
-					>{t('Cancel')}</Button
-				>
-				<Button type="submit" onclick={() => setTimeout(() => (exportOpen = false), 200)}
-					>{t('Export')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (exportOpen = false)}>
+					{t('Cancel')}
+				</Button>
+				<Button type="submit" onclick={() => setTimeout(() => (exportOpen = false), 200)}>
+					{t('Export')}
+				</Button>
 			</Dialog.Footer>
 		</form>
 	</Dialog.Content>

@@ -181,8 +181,10 @@
 							font-size={12 / k}
 							stroke="none"
 							class="fill-foreground"
-							data-testid="gis-label">{s.row.label}</text
+							data-testid="gis-label"
 						>
+							{s.row.label}
+						</text>
 					{/if}
 				</g>
 			{/each}
@@ -242,8 +244,10 @@
 				class="underline"
 				href="https://www.openstreetmap.org/copyright"
 				target="_blank"
-				rel="noreferrer">{t('OpenStreetMap contributors')}</a
+				rel="noreferrer"
 			>
+				{t('OpenStreetMap contributors')}
+			</a>
 		</p>
 	{/if}
 </div>

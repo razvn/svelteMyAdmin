@@ -54,13 +54,13 @@
 						<Table.Row>
 							<Table.Cell class="align-top font-medium">
 								{row.name}
-								{#if row.unsupported}<Badge variant="warning" class="ms-2"
-										>{t('not supported')}</Badge
-									>{/if}
+								{#if row.unsupported}<Badge variant="warning" class="ms-2">
+										{t('not supported')}
+									</Badge>{/if}
 							</Table.Cell>
-							<Table.Cell class="whitespace-normal text-muted-foreground"
-								>{row.description}</Table.Cell
-							>
+							<Table.Cell class="whitespace-normal text-muted-foreground">
+								{row.description}
+							</Table.Cell>
 						</Table.Row>
 					{/each}
 				</Table.Body>

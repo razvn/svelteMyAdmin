@@ -43,9 +43,9 @@
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>{t('Database')}</Card.Title>
-				<Card.Description
-					>{t('Choose the database whose routines you want to edit.')}</Card.Description
-				>
+				<Card.Description>
+					{t('Choose the database whose routines you want to edit.')}
+				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<form method="GET" class="flex flex-wrap items-center gap-2" data-testid="choose-database">
@@ -89,9 +89,9 @@
 							>
 								<NativeSelectOption value="">{t('Select a routine')}</NativeSelectOption>
 								{#each data.routines as r (r.type + r.name)}
-									<NativeSelectOption value="{r.type}|{r.name}"
-										>{r.name} ({r.type.toLowerCase()})</NativeSelectOption
-									>
+									<NativeSelectOption value="{r.type}|{r.name}">
+										{r.name} ({r.type.toLowerCase()})
+									</NativeSelectOption>
 								{/each}
 							</NativeSelect>
 							<Button type="submit" data-testid="choose-routine-go">{t('Go')}</Button>

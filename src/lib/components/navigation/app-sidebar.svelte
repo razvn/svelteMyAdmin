@@ -109,8 +109,9 @@
 		<a
 			href={resolve(bare('/server/check-relations'))}
 			class="rounded-md px-2 py-1 text-xs text-muted-foreground outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-			>{t('Configuration storage')}</a
 		>
+			{t('Configuration storage')}
+		</a>
 	</Sidebar.Footer>
 
 	<SidebarResizer {width} />

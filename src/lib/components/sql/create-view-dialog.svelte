@@ -94,9 +94,9 @@
 	<Dialog.Content class="max-h-[92vh] overflow-auto sm:max-w-2xl" data-testid="create-view-dialog">
 		<Dialog.Header>
 			<Dialog.Title>{t('Create view')}</Dialog.Title>
-			<Dialog.Description
-				>{t('Create a view in database {db} from this query.', { db })}</Dialog.Description
-			>
+			<Dialog.Description>
+				{t('Create a view in database {db} from this query.', { db })}
+			</Dialog.Description>
 		</Dialog.Header>
 
 		<div class="grid gap-3 sm:grid-cols-2">

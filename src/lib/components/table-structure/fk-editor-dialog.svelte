@@ -260,8 +260,9 @@
 							disabled={def.refTable === ''}
 						>
 							<Select.Trigger class="min-w-0 flex-1" aria-label={t('Referenced column')}>
-								<span class="truncate font-mono">{def.refColumns[i] || t('Referenced column')}</span
-								>
+								<span class="truncate font-mono">
+									{def.refColumns[i] || t('Referenced column')}
+								</span>
 							</Select.Trigger>
 							<Select.Content class="max-h-72">
 								{#each refColumns as c (c)}
@@ -301,8 +302,9 @@
 			{/if}
 
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (open = false)}>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (open = false)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" disabled={busy || problem !== null}>{t('Save')}</Button>
 			</Dialog.Footer>
 		</form>

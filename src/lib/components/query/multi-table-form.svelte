@@ -183,16 +183,18 @@
 										onchange={() => (c.rhsColumn = '')}
 									>
 										<option value="">{t('select table')}</option>
-										{#each schema.tables as tb (tb.name)}<option value={tb.name}>{tb.name}</option
-											>{/each}
+										{#each schema.tables as tb (tb.name)}<option value={tb.name}>
+												{tb.name}
+											</option>{/each}
 									</NativeSelect>
 									<NativeSelect
 										aria-label={t('Other column {n}', { n: i + 1 })}
 										bind:value={c.rhsColumn}
 									>
 										<option value="">{t('select column')}</option>
-										{#each columnsOf(c.rhsTable) as col (col)}<option value={col}>{col}</option
-											>{/each}
+										{#each columnsOf(c.rhsTable) as col (col)}<option value={col}>
+												{col}
+											</option>{/each}
 									</NativeSelect>
 								</div>
 							{/if}

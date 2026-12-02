@@ -122,9 +122,9 @@
 								<option value={n}></option>
 							{/each}
 						</datalist>
-						<Button variant="outline" onclick={addVariable} data-testid="add-variable"
-							>{t('Add variable')}</Button
-						>
+						<Button variant="outline" onclick={addVariable} data-testid="add-variable">
+							{t('Add variable')}
+						</Button>
 					</div>
 					{#if variables.length}
 						<ul class="flex flex-wrap gap-1.5" data-testid="chart-variables">
@@ -149,9 +149,9 @@
 					<div class="flex flex-col gap-1.5">
 						<Label for="chart-display">{t('Value')}</Label>
 						<NativeSelect id="chart-display" bind:value={display} class="w-full">
-							<NativeSelectOption value="differential"
-								>{t('Per second (difference)')}</NativeSelectOption
-							>
+							<NativeSelectOption value="differential">
+								{t('Per second (difference)')}
+							</NativeSelectOption>
 							<NativeSelectOption value="absolute">{t('Absolute value')}</NativeSelectOption>
 						</NativeSelect>
 					</div>

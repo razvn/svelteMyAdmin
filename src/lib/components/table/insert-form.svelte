@@ -64,7 +64,6 @@
 		after,
 		gotoUrl,
 		settings,
-		// eslint-disable-next-line no-useless-assignment
 		result = $bindable(null)
 	}: Props = $props();
 
@@ -188,15 +187,19 @@
 			size="sm"
 			variant={showFunctions ? 'secondary' : 'outline'}
 			aria-pressed={showFunctions}
-			onclick={() => (showFunctions = !showFunctions)}>{t('Function')}</Button
+			onclick={() => (showFunctions = !showFunctions)}
 		>
+			{t('Function')}
+		</Button>
 		<Button
 			type="button"
 			size="sm"
 			variant={showTypes ? 'secondary' : 'outline'}
 			aria-pressed={showTypes}
-			onclick={() => (showTypes = !showTypes)}>{t('Type')}</Button
+			onclick={() => (showTypes = !showTypes)}
 		>
+			{t('Type')}
+		</Button>
 	</div>
 
 	{#each rows as row, r (r)}
@@ -255,8 +258,9 @@
 									{#if column.autoIncrement}
 										<Badge variant="info" class="ms-1">auto_increment</Badge>
 									{/if}
-									{#if column.generated}<Badge variant="muted" class="ms-1">{t('generated')}</Badge
-										>{/if}
+									{#if column.generated}<Badge variant="muted" class="ms-1">
+											{t('generated')}
+										</Badge>{/if}
 								</Table.Cell>
 								{#if showTypes}
 									<Table.Cell class="font-mono text-xs text-muted-foreground">

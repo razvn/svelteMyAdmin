@@ -79,8 +79,9 @@
 					<Table.Row>
 						{#each row as value, c (c)}
 							<Table.Cell class="font-mono text-[13px]">
-								{#if value === null}<span class="text-muted-foreground italic">NULL</span
-									>{:else}{value}{/if}
+								{#if value === null}<span class="text-muted-foreground italic">
+										NULL
+									</span>{:else}{value}{/if}
 							</Table.Cell>
 						{/each}
 					</Table.Row>

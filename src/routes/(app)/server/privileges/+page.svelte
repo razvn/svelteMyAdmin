@@ -124,18 +124,16 @@
 	{#if data.state === 'no-privileges'}
 		<Alert variant="destructive" role="alert">
 			<AlertTitle>{t('No Privileges')}</AlertTitle>
-			<AlertDescription
-				>{t(
-					'You do not have the privileges to view or administrate user accounts.'
-				)}</AlertDescription
-			>
+			<AlertDescription>
+				{t('You do not have the privileges to view or administrate user accounts.')}
+			</AlertDescription>
 		</Alert>
 	{:else}
 		{#if !data.caps.isGrantUser && !data.caps.isCreateUser}
 			<Alert role="status">
-				<AlertDescription
-					>{t('You do not have the privileges to administrate the users!')}</AlertDescription
-				>
+				<AlertDescription>
+					{t('You do not have the privileges to administrate the users!')}
+				</AlertDescription>
 			</Alert>
 		{/if}
 
@@ -160,26 +158,26 @@
 
 			{#if form && 'drop' in form && form.drop}
 				{#if form.drop.error}
-					<Alert variant="destructive" role="alert"
-						><AlertDescription>{form.drop.error}</AlertDescription></Alert
-					>
+					<Alert variant="destructive" role="alert">
+						<AlertDescription>{form.drop.error}</AlertDescription>
+					</Alert>
 				{/if}
 				<StatementList results={form.drop.results} title={t('Removed user accounts')} />
 			{/if}
 			{#if form && 'groupError' in form && form.groupError}
-				<Alert variant="destructive" role="alert"
-					><AlertDescription>{form.groupError}</AlertDescription></Alert
-				>
+				<Alert variant="destructive" role="alert">
+					<AlertDescription>{form.groupError}</AlertDescription>
+				</Alert>
 			{/if}
 			{#if form && 'exportError' in form && form.exportError}
-				<Alert variant="destructive" role="alert"
-					><AlertDescription>{form.exportError}</AlertDescription></Alert
-				>
+				<Alert variant="destructive" role="alert">
+					<AlertDescription>{form.exportError}</AlertDescription>
+				</Alert>
 			{/if}
 			{#if form && 'flushError' in form && form.flushError}
-				<Alert variant="destructive" role="alert"
-					><AlertDescription>{form.flushError}</AlertDescription></Alert
-				>
+				<Alert variant="destructive" role="alert">
+					<AlertDescription>{form.flushError}</AlertDescription>
+				</Alert>
 			{/if}
 			{#if form && 'flushed' in form && form.flushed}
 				<Alert variant="success" role="status">
@@ -200,8 +198,9 @@
 							aria-current={data.initial === initial ? 'page' : undefined}
 							class="min-w-8"
 						>
-							{#if initial === ''}<span class="text-destructive">{t('Any')}</span
-								>{:else}{initial}{/if}
+							{#if initial === ''}<span class="text-destructive">
+									{t('Any')}
+								</span>{:else}{initial}{/if}
 						</Button>
 					{/each}
 					<Button variant={data.showAll ? 'default' : 'outline'} size="sm" href={initialHref(null)}>
@@ -322,10 +321,10 @@
 												{a.user}
 											{/if}
 											{#if a.locked}
-												<Badge variant="warning" class="ms-2"
-													><Lock />
-													{t('Locked')}</Badge
-												>
+												<Badge variant="warning" class="ms-2">
+													<Lock />
+													{t('Locked')}
+												</Badge>
 											{/if}
 										</Table.Cell>
 										<Table.Cell class="font-mono text-[13px]">{a.host}</Table.Cell>
@@ -339,27 +338,28 @@
 												<span
 													class="ms-1 text-xs text-muted-foreground"
 													title={t('The selected user was not found in the privilege table.')}
-													>{t('(not in user table)')}</span
 												>
+													{t('(not in user table)')}
+												</span>
 											{/if}
 										</Table.Cell>
 										<Table.Cell class="max-w-md whitespace-normal">
-											<code class="font-mono text-xs break-words" data-testid="global-privileges"
-												>{a.summary.items.join(', ')}</code
-											>
+											<code class="font-mono text-xs break-words" data-testid="global-privileges">
+												{a.summary.items.join(', ')}
+											</code>
 											{#if a.summary.dynamic.length > 0}
-												<Badge variant="muted" class="ms-1" title={a.summary.dynamic.join(', ')}
-													>{a.summary.kind === 'all' ? '+ ' : ''}{t('{n} dynamic', {
+												<Badge variant="muted" class="ms-1" title={a.summary.dynamic.join(', ')}>
+													{a.summary.kind === 'all' ? '+ ' : ''}{t('{n} dynamic', {
 														n: a.summary.dynamic.length
-													})}</Badge
-												>
+													})}
+												</Badge>
 											{/if}
 										</Table.Cell>
 										<Table.Cell data-testid="user-group-cell">
 											{#if data.userGroups}
-												<span class={a.userGroup ? '' : 'text-muted-foreground'}
-													>{a.userGroup || '-'}</span
-												>
+												<span class={a.userGroup ? '' : 'text-muted-foreground'}>
+													{a.userGroup || '-'}
+												</span>
 												{#if a.user !== ''}
 													<Button
 														variant="ghost"
@@ -587,8 +587,9 @@
 				{/each}
 			</NativeSelect>
 			<Dialog.Footer>
-				<Button type="submit" disabled={savingGroup} data-testid="group-dialog-go">{t('Go')}</Button
-				>
+				<Button type="submit" disabled={savingGroup} data-testid="group-dialog-go">
+					{t('Go')}
+				</Button>
 			</Dialog.Footer>
 		</form>
 	</Dialog.Content>

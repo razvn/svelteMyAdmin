@@ -62,13 +62,13 @@
 <Dialog.Root bind:open>
 	<Dialog.Content class="max-h-[92vh] overflow-y-auto sm:max-w-3xl" data-testid="routine-editor">
 		<Dialog.Header>
-			<Dialog.Title
-				>{original
+			<Dialog.Title>
+				{original
 					? original.type === 'PROCEDURE'
 						? t('Edit procedure')
 						: t('Edit function')
-					: t('Add routine')}</Dialog.Title
-			>
+					: t('Add routine')}
+			</Dialog.Title>
 			<Dialog.Description>
 				{t('Editing drops and re-creates the routine; the original is restored if creation fails.')}
 			</Dialog.Description>
@@ -246,8 +246,9 @@
 			</div>
 
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (open = false)}>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (open = false)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" disabled={saving} data-testid="routine-save">
 					{saving ? t('Saving...') : t('Save')}
 				</Button>

@@ -72,7 +72,7 @@
 		<Checkbox id="bookmark-replace" bind:checked={replace} />
 		<Label for="bookmark-replace">{t('Replace existing bookmark of same name')}</Label>
 	</div>
-	<Button type="button" size="sm" disabled={busy} onclick={save}
-		>{t('Bookmark this SQL query')}</Button
-	>
+	<Button type="button" size="sm" disabled={busy} onclick={save}>
+		{t('Bookmark this SQL query')}
+	</Button>
 </div>

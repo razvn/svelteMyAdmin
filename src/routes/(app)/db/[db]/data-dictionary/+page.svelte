@@ -35,9 +35,9 @@
 			<Card.Header class="border-b py-5">
 				<Card.Title class="font-mono">{table.name}</Card.Title>
 				{#if table.comment}
-					<Card.Description
-						>{t('Table comments: {comment}', { comment: table.comment })}</Card.Description
-					>
+					<Card.Description>
+						{t('Table comments: {comment}', { comment: table.comment })}
+					</Card.Description>
 				{/if}
 			</Card.Header>
 			<Card.Content class="px-0">
@@ -134,9 +134,9 @@
 		</Card.Root>
 	{:else}
 		<Card.Root>
-			<Card.Content class="text-sm text-muted-foreground"
-				>{t('No tables found in database.')}</Card.Content
-			>
+			<Card.Content class="text-sm text-muted-foreground">
+				{t('No tables found in database.')}
+			</Card.Content>
 		</Card.Root>
 	{/each}
 </div>

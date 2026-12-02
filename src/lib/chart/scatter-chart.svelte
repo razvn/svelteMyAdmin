@@ -47,8 +47,10 @@
 				text-anchor="end"
 				dominant-baseline="middle"
 				class="fill-muted-foreground text-[11px]"
-				data-axis="y-tick">{clip(tick.label, 12)}</text
+				data-axis="y-tick"
 			>
+				{clip(tick.label, 12)}
+			</text>
 		{/each}
 		{#each xAxis.ticks as tick (tick.value)}
 			<line
@@ -65,8 +67,10 @@
 				text-anchor={rotateX ? 'end' : 'middle'}
 				transform={rotateX ? `rotate(-35 ${sx(tick.value)} ${H - M.b + 16})` : undefined}
 				class="fill-muted-foreground text-[11px]"
-				data-axis="x-tick">{clip(tick.label)}</text
+				data-axis="x-tick"
 			>
+				{clip(tick.label)}
+			</text>
 		{/each}
 		<line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} class="stroke-muted-foreground" />
 		<line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} class="stroke-muted-foreground" />
@@ -74,15 +78,19 @@
 			x={(M.l + W - M.r) / 2}
 			y={H - 8}
 			text-anchor="middle"
-			class="fill-foreground text-xs font-medium">{xTitle}</text
+			class="fill-foreground text-xs font-medium"
 		>
+			{xTitle}
+		</text>
 		<text
 			transform="rotate(-90 14 {(M.t + H - M.b) / 2})"
 			x="14"
 			y={(M.t + H - M.b) / 2}
 			text-anchor="middle"
-			class="fill-foreground text-xs font-medium">{yTitle}</text
+			class="fill-foreground text-xs font-medium"
 		>
+			{yTitle}
+		</text>
 
 		{#each points as p (p.id)}
 			<circle

@@ -44,13 +44,17 @@
 {#if cell === null}
 	<span class="text-muted-foreground italic">NULL</span>
 {:else if isBinaryCell(cell)}
-	<span class="font-mono text-xs text-muted-foreground" title={binaryTitle(cell)}
-		>{t('[BLOB - {size}]', { size: binarySize(cell) })}</span
-	>
+	<span class="font-mono text-xs text-muted-foreground" title={binaryTitle(cell)}>
+		{t('[BLOB - {size}]', { size: binarySize(cell) })}
+	</span>
 	{#if download && cell.bytes > 0}
-		<a class="ms-2 text-xs text-primary underline-offset-2 hover:underline" href={download} download
-			>{t('Download')}</a
+		<a
+			class="ms-2 text-xs text-primary underline-offset-2 hover:underline"
+			href={download}
+			download
 		>
+			{t('Download')}
+		</a>
 	{/if}
 {:else if json !== null && shown}
 	<Popover.Root>
@@ -75,8 +79,10 @@
 			<a
 				class="text-primary underline-offset-2 hover:underline"
 				href={link.href}
-				title={link.title ?? undefined}>{shown.text}</a
+				title={link.title ?? undefined}
 			>
+				{shown.text}
+			</a>
 		{:else}
 			{shown.text}
 		{/if}{shown.truncated ? '…' : ''}

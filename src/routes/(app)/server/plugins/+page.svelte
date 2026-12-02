@@ -65,8 +65,10 @@
 				{#each data.groups as group (group.type)}
 					<a
 						class="rounded-full border bg-card px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
-						href={`#${group.anchor}`}>{group.type}</a
+						href={`#${group.anchor}`}
 					>
+						{group.type}
+					</a>
 				{/each}
 			</nav>
 		</Card.Content>

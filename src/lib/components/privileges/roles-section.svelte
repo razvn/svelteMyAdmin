@@ -38,14 +38,14 @@
 	</Card.Header>
 	<Card.Content class="grid gap-4 px-0 pb-5">
 		{#if result?.error}
-			<Alert variant="destructive" role="alert" class="mx-5 w-auto"
-				><AlertDescription>{result.error}</AlertDescription></Alert
-			>
+			<Alert variant="destructive" role="alert" class="mx-5 w-auto">
+				<AlertDescription>{result.error}</AlertDescription>
+			</Alert>
 		{:else if result?.created}
 			<Alert variant="success" role="status" class="mx-5 w-auto" data-testid="role-created">
-				<AlertDescription
-					>{t('The role {name} was created.', { name: result.created })}</AlertDescription
-				>
+				<AlertDescription>
+					{t('The role {name} was created.', { name: result.created })}
+				</AlertDescription>
 			</Alert>
 		{/if}
 		<Table.Root data-testid="roles-table">

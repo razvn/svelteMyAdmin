@@ -228,22 +228,22 @@
 											</span>
 										{/if}
 										<span class="flex items-center gap-2">
-											<label class="flex items-center gap-1"
-												>{t('Ins')}
+											<label class="flex items-center gap-1">
+												{t('Ins')}
 												<input
 													type="checkbox"
 													aria-label={t('Insert column before {n}', { n: i + 1 })}
 													bind:checked={colIns[i]}
-												/></label
-											>
-											<label class="flex items-center gap-1"
-												>{t('Del')}
+												/>
+											</label>
+											<label class="flex items-center gap-1">
+												{t('Del')}
 												<input
 													type="checkbox"
 													aria-label={t('Delete column {n}', { n: i + 1 })}
 													bind:checked={colDel[i]}
-												/></label
-											>
+												/>
+											</label>
 										</span>
 									</div>
 								</Table.Cell>
@@ -276,22 +276,22 @@
 											</label>
 										</span>
 										<span class="flex items-center gap-2">
-											<label class="flex items-center gap-1"
-												>{t('Ins')}
+											<label class="flex items-center gap-1">
+												{t('Ins')}
 												<input
 													type="checkbox"
 													aria-label={t('Insert row before {n}', { n: r + 1 })}
 													bind:checked={rowIns[r]}
-												/></label
-											>
-											<label class="flex items-center gap-1"
-												>{t('Del')}
+												/>
+											</label>
+											<label class="flex items-center gap-1">
+												{t('Del')}
 												<input
 													type="checkbox"
 													aria-label={t('Delete row {n}', { n: r + 1 })}
 													bind:checked={rowDel[r]}
-												/></label
-											>
+												/>
+											</label>
 										</span>
 									</div>
 								</Table.Cell>

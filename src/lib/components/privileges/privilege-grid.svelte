@@ -65,9 +65,9 @@
 			onCheckedChange={(v) => setMany(allNames, v === true)}
 		/>
 		<label for="{idPrefix}-check-all" class="text-sm font-medium">{t('Check all')}</label>
-		<span class="text-xs text-muted-foreground"
-			>{t('Note: MySQL privilege names are expressed in English.')}</span
-		>
+		<span class="text-xs text-muted-foreground">
+			{t('Note: MySQL privilege names are expressed in English.')}
+		</span>
 	</div>
 
 	{#each groups as group (group.group)}
@@ -119,9 +119,9 @@
 						/>
 						<label for="{idPrefix}-grant-option" class="grid gap-0.5 text-sm">
 							<code class="font-mono text-[13px] font-medium">GRANT</code>
-							<span class="text-xs leading-snug text-muted-foreground"
-								>{t(GRANT_OPTION.description)}</span
-							>
+							<span class="text-xs leading-snug text-muted-foreground">
+								{t(GRANT_OPTION.description)}
+							</span>
 						</label>
 					</div>
 				{/if}

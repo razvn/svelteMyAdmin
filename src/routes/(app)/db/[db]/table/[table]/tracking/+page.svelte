@@ -54,9 +54,9 @@
 	/>
 
 	{#if message}
-		<Alert.Root role="status" data-testid="tracking-message"
-			><Alert.Title>{message}</Alert.Title></Alert.Root
-		>
+		<Alert.Root role="status" data-testid="tracking-message">
+			<Alert.Title>{message}</Alert.Title>
+		</Alert.Root>
 	{/if}
 	{#if error}
 		<Alert.Root variant="destructive" role="alert"><Alert.Title>{error}</Alert.Title></Alert.Root>
@@ -73,14 +73,14 @@
 		{#if data.view === 'report'}
 			<Card.Root data-testid="tracking-report">
 				<Card.Header>
-					<Card.Title
-						>{t('Tracking report, version {version}', { version: data.version ?? 0 })}</Card.Title
-					>
-					<Card.Description
-						>{t('Tracking statements: {statements}', {
+					<Card.Title>
+						{t('Tracking report, version {version}', { version: data.version ?? 0 })}
+					</Card.Title>
+					<Card.Description>
+						{t('Tracking statements: {statements}', {
 							statements: data.tracking
-						})}</Card.Description
-					>
+						})}
+					</Card.Description>
 					<Card.Action><Button variant="outline" href={base}>{t('Close')}</Button></Card.Action>
 				</Card.Header>
 				<Card.Content class="flex flex-col gap-5">
@@ -92,9 +92,9 @@
 							<NativeSelect id="logtype" name="logtype" value={data.filter.logtype}>
 								<NativeSelectOption value="schema">{t('Structure only')}</NativeSelectOption>
 								<NativeSelectOption value="data">{t('Data only')}</NativeSelectOption>
-								<NativeSelectOption value="schema_and_data"
-									>{t('Structure and data')}</NativeSelectOption
-								>
+								<NativeSelectOption value="schema_and_data">
+									{t('Structure and data')}
+								</NativeSelectOption>
 							</NativeSelect>
 						</div>
 						<div class="flex flex-col gap-1.5">
@@ -223,11 +223,11 @@
 		{#if data.view === 'snapshot' && data.snapshot}
 			<Card.Root data-testid="tracking-snapshot">
 				<Card.Header>
-					<Card.Title
-						>{t('Structure snapshot, version {version}', {
+					<Card.Title>
+						{t('Structure snapshot, version {version}', {
 							version: data.version ?? 0
-						})}</Card.Title
-					>
+						})}
+					</Card.Title>
 					<Card.Action><Button variant="outline" href={base}>{t('Close')}</Button></Card.Action>
 				</Card.Header>
 				<Card.Content class="flex flex-col gap-4">

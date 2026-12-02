@@ -40,16 +40,18 @@
 		title={t('Edit privileges: User account {account}', { account: title })}
 	>
 		{#snippet actions()}
-			<Button variant="outline" href="/server/privileges"><ArrowLeft /> {t('User accounts')}</Button
-			>
+			<Button variant="outline" href="/server/privileges">
+				<ArrowLeft />
+				{t('User accounts')}
+			</Button>
 		{/snippet}
 	</PageHeader>
 
 	{#if state === 'denied'}
 		<Alert variant="destructive" role="alert">
-			<AlertDescription
-				>{t('You do not have the privileges to administrate the users!')}</AlertDescription
-			>
+			<AlertDescription>
+				{t('You do not have the privileges to administrate the users!')}
+			</AlertDescription>
 		</Alert>
 	{:else}
 		{#if state === 'missing'}

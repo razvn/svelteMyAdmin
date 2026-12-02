@@ -49,8 +49,10 @@
 				y="24"
 				text-anchor="middle"
 				class="fill-foreground text-[15px] font-semibold"
-				data-testid="chart-title">{model.title}</text
+				data-testid="chart-title"
 			>
+				{model.title}
+			</text>
 		{/if}
 
 		{#if model.type !== 'pie'}
@@ -70,8 +72,10 @@
 					y={t.pos}
 					text-anchor="end"
 					dominant-baseline="middle"
-					class="fill-muted-foreground text-[11px]">{clip(t.label, 12)}</text
+					class="fill-muted-foreground text-[11px]"
 				>
+					{clip(t.label, 12)}
+				</text>
 			{/each}
 			{#each model.xTicks as t, i (i)}
 				{#if model.gridX}
@@ -89,8 +93,10 @@
 					y={y1 + 16}
 					text-anchor={rotateX ? 'end' : 'middle'}
 					transform={rotateX ? `rotate(-35 ${t.pos} ${y1 + 16})` : undefined}
-					class="fill-muted-foreground text-[11px]">{clip(t.label)}</text
+					class="fill-muted-foreground text-[11px]"
 				>
+					{clip(t.label)}
+				</text>
 			{/each}
 			<line x1={x0} x2={x1} {y1} y2={y1} class="stroke-muted-foreground" />
 			<line x1={x0} x2={x0} y1={y0} y2={y1} class="stroke-muted-foreground" />
@@ -99,8 +105,10 @@
 					x={(x0 + x1) / 2}
 					y={model.height - 8}
 					text-anchor="middle"
-					class="fill-foreground text-xs font-medium">{model.bottomLabel}</text
+					class="fill-foreground text-xs font-medium"
 				>
+					{model.bottomLabel}
+				</text>
 			{/if}
 			{#if model.leftLabel}
 				<text
@@ -108,8 +116,10 @@
 					x="14"
 					y={(y0 + y1) / 2}
 					text-anchor="middle"
-					class="fill-foreground text-xs font-medium">{model.leftLabel}</text
+					class="fill-foreground text-xs font-medium"
 				>
+					{model.leftLabel}
+				</text>
 			{/if}
 		{/if}
 

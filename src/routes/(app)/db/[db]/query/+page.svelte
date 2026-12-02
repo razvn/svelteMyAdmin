@@ -25,9 +25,9 @@
 	/>
 
 	{#if data.schema.tables.length === 0}
-		<Alert role="alert"
-			><AlertDescription>{t('No tables found in database.')}</AlertDescription></Alert
-		>
+		<Alert role="alert">
+			<AlertDescription>{t('No tables found in database.')}</AlertDescription>
+		</Alert>
 	{:else}
 		<Tabs.Root value="multi">
 			<Tabs.List>

@@ -232,9 +232,9 @@
 <Dialog.Root bind:open={editorOpen}>
 	<Dialog.Content class="max-h-[92vh] overflow-y-auto sm:max-w-2xl" data-testid="trigger-editor">
 		<Dialog.Header>
-			<Dialog.Title
-				>{original ? t('Edit trigger {name}', { name: original }) : t('Add trigger')}</Dialog.Title
-			>
+			<Dialog.Title>
+				{original ? t('Edit trigger {name}', { name: original }) : t('Add trigger')}
+			</Dialog.Title>
 			<Dialog.Description>
 				{t('Editing drops and re-creates the trigger; the original is restored if creation fails.')}
 			</Dialog.Description>
@@ -285,9 +285,9 @@
 				<Input id="trigger-definer" bind:value={def.definer} placeholder="root@localhost" />
 			</div>
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (editorOpen = false)}
-					>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (editorOpen = false)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" disabled={saving} data-testid="trigger-save">
 					{saving ? t('Saving...') : t('Save')}
 				</Button>

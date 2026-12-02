@@ -49,9 +49,9 @@
 		>
 			<NativeSelectOption value="">&nbsp;</NativeSelectOption>
 			{#each choices.outputs as o (o.key)}
-				<NativeSelectOption value={o.key} disabled={o.disabled} title={o.description}
-					>{o.label}</NativeSelectOption
-				>
+				<NativeSelectOption value={o.key} disabled={o.disabled} title={o.description}>
+					{o.label}
+				</NativeSelectOption>
 			{/each}
 		</NativeSelect>
 	{/snippet}
@@ -99,8 +99,8 @@
 		{t(
 			"Options are written like 'a', 100, b,'c'; precede a backslash or a single quote with a backslash."
 		)}
-		<a class="text-primary hover:underline" href={resolve('/(app)/transformations')}
-			>{t('List of available transformations')}</a
-		>
+		<a class="text-primary hover:underline" href={resolve('/(app)/transformations')}>
+			{t('List of available transformations')}
+		</a>
 	</p>
 </div>

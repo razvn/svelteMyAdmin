@@ -63,9 +63,9 @@
 >
 	{#if column.kind === 'enum' && column.enumValues}
 		<Select.Root type="single" bind:value disabled={isNull}>
-			<Select.Trigger class="w-full" aria-label={t('{name} value', { name: column.name })}
-				>{value || t('Select…')}</Select.Trigger
-			>
+			<Select.Trigger class="w-full" aria-label={t('{name} value', { name: column.name })}>
+				{value || t('Select…')}
+			</Select.Trigger>
 			<Select.Content>
 				{#each column.enumValues as option (option)}
 					<Select.Item value={option} label={option}>{option}</Select.Item>

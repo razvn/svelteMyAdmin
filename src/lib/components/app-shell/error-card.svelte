@@ -44,9 +44,9 @@
 			<Alert.Root variant="destructive" class="text-start">
 				<Alert.Description>{message}</Alert.Description>
 			</Alert.Root>
-			<a href={resolve(bare('/'))} class={buttonVariants({ variant: 'default' })}
-				>{t('Back to home')}</a
-			>
+			<a href={resolve(bare('/'))} class={buttonVariants({ variant: 'default' })}>
+				{t('Back to home')}
+			</a>
 		</Card.Content>
 	</Card.Root>
 </div>

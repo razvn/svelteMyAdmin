@@ -87,9 +87,9 @@
 	{/if}
 	{#if data.dropped}
 		<Alert variant="warning" role="status" data-testid="settings-dropped">
-			<AlertDescription
-				>{t('Ignored (not allowed or invalid): {names}', { names: data.dropped })}</AlertDescription
-			>
+			<AlertDescription>
+				{t('Ignored (not allowed or invalid): {names}', { names: data.dropped })}
+			</AlertDescription>
 		</Alert>
 	{/if}
 	{#if err}

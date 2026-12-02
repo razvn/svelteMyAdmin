@@ -61,9 +61,9 @@
 	<Dialog.Content data-testid="hidden-items-dialog">
 		<Dialog.Header>
 			<Dialog.Title>{t('Hidden items in {db}', { db })}</Dialog.Title>
-			<Dialog.Description
-				>{t('Unhide an item to show it in the navigation tree again.')}</Dialog.Description
-			>
+			<Dialog.Description>
+				{t('Unhide an item to show it in the navigation tree again.')}
+			</Dialog.Description>
 		</Dialog.Header>
 		{#if loading && items.length === 0}
 			<p class="text-sm text-muted-foreground" role="status">{t('Loading...')}</p>
@@ -81,8 +81,10 @@
 								variant="outline"
 								size="sm"
 								aria-label={t('Unhide {name}', { name: item.name })}
-								onclick={() => void unhide(item)}>{t('Unhide')}</Button
+								onclick={() => void unhide(item)}
 							>
+								{t('Unhide')}
+							</Button>
 						</div>
 					{/each}
 				</section>

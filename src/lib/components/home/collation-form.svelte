@@ -60,9 +60,9 @@
 				{/each}
 			</Select.Content>
 		</Select.Root>
-		<Button type="submit" variant="secondary" disabled={saving || value === current}
-			>{t('Apply')}</Button
-		>
+		<Button type="submit" variant="secondary" disabled={saving || value === current}>
+			{t('Apply')}
+		</Button>
 	</div>
 	{#if error}
 		<p class="text-sm text-destructive" role="alert">{error}</p>

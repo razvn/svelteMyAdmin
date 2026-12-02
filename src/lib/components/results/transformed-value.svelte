@@ -25,8 +25,10 @@
 	<span
 		class="whitespace-pre-wrap"
 		title={value.title ? t(value.title) : undefined}
-		data-transformed="text">{value.text}</span
+		data-transformed="text"
 	>
+		{value.text}
+	</span>
 {:else if value.type === 'link'}
 	<a
 		class="text-primary underline-offset-2 hover:underline"
@@ -34,8 +36,10 @@
 		title={value.title}
 		target={value.blank ? '_blank' : undefined}
 		rel={value.blank ? 'noopener noreferrer' : undefined}
-		data-transformed="link">{value.text}</a
+		data-transformed="link"
 	>
+		{value.text}
+	</a>
 {:else if value.type === 'image'}
 	<a href={value.href} target="_blank" rel="noopener noreferrer" data-transformed="image">
 		<img

@@ -42,9 +42,9 @@
 	{#if ssl.type === 'SPECIFIED'}
 		<div class="grid gap-4">
 			<div class="grid gap-1.5">
-				<label for="ssl-cipher" class="text-sm"
-					><code class="font-mono text-[13px]">REQUIRE CIPHER</code></label
-				>
+				<label for="ssl-cipher" class="text-sm">
+					<code class="font-mono text-[13px]">REQUIRE CIPHER</code>
+				</label>
 				<Input
 					id="ssl-cipher"
 					name="ssl_cipher"
@@ -54,9 +54,9 @@
 				/>
 			</div>
 			<div class="grid gap-1.5">
-				<label for="ssl-issuer" class="text-sm"
-					><code class="font-mono text-[13px]">REQUIRE ISSUER</code></label
-				>
+				<label for="ssl-issuer" class="text-sm">
+					<code class="font-mono text-[13px]">REQUIRE ISSUER</code>
+				</label>
 				<Input
 					id="ssl-issuer"
 					name="x509_issuer"
@@ -66,9 +66,9 @@
 				/>
 			</div>
 			<div class="grid gap-1.5">
-				<label for="ssl-subject" class="text-sm"
-					><code class="font-mono text-[13px]">REQUIRE SUBJECT</code></label
-				>
+				<label for="ssl-subject" class="text-sm">
+					<code class="font-mono text-[13px]">REQUIRE SUBJECT</code>
+				</label>
 				<Input
 					id="ssl-subject"
 					name="x509_subject"

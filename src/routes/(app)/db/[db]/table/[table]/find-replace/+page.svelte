@@ -160,8 +160,9 @@
 							</Table.Row>
 						{:else}
 							<Table.Row>
-								<Table.Cell colspan={3} class="text-muted-foreground">{t('No matches.')}</Table.Cell
-								>
+								<Table.Cell colspan={3} class="text-muted-foreground">
+									{t('No matches.')}
+								</Table.Cell>
 							</Table.Row>
 						{/each}
 					</Table.Body>

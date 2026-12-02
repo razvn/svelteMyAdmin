@@ -62,9 +62,9 @@
 	/>
 
 	{#if message}
-		<Alert.Root role="status" data-testid="central-message"
-			><Alert.Title>{message}</Alert.Title></Alert.Root
-		>
+		<Alert.Root role="status" data-testid="central-message">
+			<Alert.Title>{message}</Alert.Title>
+		</Alert.Root>
 	{/if}
 	{#if error}
 		<Alert.Root variant="destructive" role="alert" data-testid="central-error">
@@ -192,9 +192,9 @@
 								})}
 							</span>
 							{#if data.pos + data.size < data.total}
-								<Button variant="outline" size="sm" href={pageHref(data.pos + data.size)}
-									>{t('Next')}</Button
-								>
+								<Button variant="outline" size="sm" href={pageHref(data.pos + data.size)}>
+									{t('Next')}
+								</Button>
 							{/if}
 						</div>
 					</div>
@@ -204,10 +204,9 @@
 
 		{#if editing}
 			<Card.Root data-testid="central-edit">
-				<Card.Header
-					><Card.Title>{t('Edit column {name}', { name: editing.original })}</Card.Title
-					></Card.Header
-				>
+				<Card.Header>
+					<Card.Title>{t('Edit column {name}', { name: editing.original })}</Card.Title>
+				</Card.Header>
 				<form
 					method="POST"
 					action="?/save"
@@ -234,9 +233,9 @@
 					</Card.Content>
 					<Card.Footer class="gap-2">
 						<Button type="submit" disabled={!hydration.ready}>{t('Save')}</Button>
-						<Button type="button" variant="outline" onclick={() => (editing = null)}
-							>{t('Cancel')}</Button
-						>
+						<Button type="button" variant="outline" onclick={() => (editing = null)}>
+							{t('Cancel')}
+						</Button>
 					</Card.Footer>
 				</form>
 			</Card.Root>

@@ -85,8 +85,9 @@
 		<form method="POST" action="?/{action}" use:enhance={submit}>
 			<input type="hidden" name="payload" value={JSON.stringify(payload)} />
 			<Dialog.Footer>
-				<Button type="button" variant="outline" onclick={() => (open = false)}>{t('Cancel')}</Button
-				>
+				<Button type="button" variant="outline" onclick={() => (open = false)}>
+					{t('Cancel')}
+				</Button>
 				<Button type="submit" variant={destructive ? 'destructive' : 'default'} disabled={busy}>
 					{label ?? t('Confirm')}
 				</Button>

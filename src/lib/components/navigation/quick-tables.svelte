@@ -73,8 +73,10 @@
 						<span class="truncate">{t(s.title)}</span>
 						<span
 							class="ms-auto rounded-full bg-muted px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums"
-							data-testid="count">{s.items.length}</span
+							data-testid="count"
 						>
+							{s.items.length}
+						</span>
 					</button>
 					{#if isOpen}
 						<Sidebar.MenuSub id={regionId}>

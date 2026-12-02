@@ -175,15 +175,19 @@
 				size="sm"
 				disabled={!selection || busy}
 				onclick={() => load('slow')}
-				data-testid="load-slow">{t('Load slow log')}</Button
+				data-testid="load-slow"
 			>
+				{t('Load slow log')}
+			</Button>
 			<Button
 				variant="outline"
 				size="sm"
 				disabled={!selection || busy}
 				onclick={() => load('general')}
-				data-testid="load-general">{t('Load general log')}</Button
+				data-testid="load-general"
 			>
+				{t('Load general log')}
+			</Button>
 			<div class="flex items-center gap-2">
 				<Checkbox id="group-similar" bind:checked={groupSimilar} />
 				<Label for="group-similar">{t('Group queries (ignore literal values)')}</Label>
@@ -233,9 +237,9 @@
 								{/if}
 								<Table.Cell class="font-mono text-xs whitespace-pre-wrap">{g.query}</Table.Cell>
 								<Table.Cell>
-									<Button variant="outline" size="xs" onclick={() => analyze(g.query)}
-										>{t('Analyse query')}</Button
-									>
+									<Button variant="outline" size="xs" onclick={() => analyze(g.query)}>
+										{t('Analyse query')}
+									</Button>
 								</Table.Cell>
 							</Table.Row>
 						{/each}
@@ -273,8 +277,9 @@
 										variant="outline"
 										size="xs"
 										onclick={() => analyze(sql, result?.type === 'slow' ? r.db : '')}
-										>{t('Analyse query')}</Button
 									>
+										{t('Analyse query')}
+									</Button>
 								</Table.Cell>
 							</Table.Row>
 						{/each}
@@ -289,9 +294,9 @@
 	<Dialog.Content class="sm:max-w-3xl" data-testid="analyze-dialog">
 		<Dialog.Header>
 			<Dialog.Title>{t('Analyse query')}</Dialog.Title>
-			<Dialog.Description
-				>{t('EXPLAIN output and, for SELECT statements, the profiling.')}</Dialog.Description
-			>
+			<Dialog.Description>
+				{t('EXPLAIN output and, for SELECT statements, the profiling.')}
+			</Dialog.Description>
 		</Dialog.Header>
 		<pre
 			class="max-h-32 overflow-auto rounded-lg bg-muted p-3 text-xs whitespace-pre-wrap">{analyzeQuery}</pre>

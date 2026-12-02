@@ -181,9 +181,10 @@
 					data-testid="import-dropzone"
 				>
 					<Upload class="size-6 text-muted-foreground" aria-hidden="true" />
-					<Label for="import-file"
-						>{t('Browse your computer or drag and drop a file here')} {maxSizeLabel}</Label
-					>
+					<Label for="import-file">
+						{t('Browse your computer or drag and drop a file here')}
+						{maxSizeLabel}
+					</Label>
 					<Input
 						id="import-file"
 						name="import_file"
@@ -293,9 +294,9 @@
 		</Card.Root>
 
 		<Card.Root>
-			<Card.Header
-				><Card.Title class="text-base">{t('Format-specific options')}</Card.Title></Card.Header
-			>
+			<Card.Header>
+				<Card.Title class="text-base">{t('Format-specific options')}</Card.Title>
+			</Card.Header>
 			<Card.Content>
 				<FormatOptions
 					{format}

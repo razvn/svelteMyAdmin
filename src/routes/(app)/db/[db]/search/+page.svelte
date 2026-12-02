@@ -82,9 +82,9 @@
 			</Card.Header>
 			<Card.Content class="flex flex-col gap-6">
 				<div class="flex flex-col gap-2">
-					<Label for="criteriaSearchString"
-						>{t('Words or values to search for (wildcard: "%"):')}</Label
-					>
+					<Label for="criteriaSearchString">
+						{t('Words or values to search for (wildcard: "%"):')}
+					</Label>
 					<Input
 						id="criteriaSearchString"
 						name="criteriaSearchString"
@@ -107,9 +107,9 @@
 								<Label for="criteriaSearchTypeRadio{type.value}" class="font-normal">
 									{searchTypeLabel(type.value)}
 									{#if type.value === 1 || type.value === 2}
-										<span class="text-muted-foreground"
-											>{t('(words are separated by a space)')}</span
-										>
+										<span class="text-muted-foreground">
+											{t('(words are separated by a space)')}
+										</span>
 									{/if}
 								</Label>
 							</div>
@@ -225,9 +225,9 @@
 								</Table.Cell>
 								<Table.Cell class="text-end">
 									{#if row.count > 0}
-										<Button variant="outline" size="sm" href={browseHref(row.table)}
-											>{t('Browse')}</Button
-										>
+										<Button variant="outline" size="sm" href={browseHref(row.table)}>
+											{t('Browse')}
+										</Button>
 									{/if}
 								</Table.Cell>
 								<Table.Cell class="text-end">

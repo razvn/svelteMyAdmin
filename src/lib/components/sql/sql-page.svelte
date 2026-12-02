@@ -225,16 +225,18 @@
 									type="button"
 									variant="outline"
 									size="sm"
-									onclick={() => useTemplate(tpl.name)}>{tpl.label}</Button
+									onclick={() => useTemplate(tpl.name)}
 								>
+									{tpl.label}
+								</Button>
 							{/each}
 						{/if}
-						<Button type="button" variant="ghost" size="sm" onclick={() => (value = '')}
-							>{t('Clear')}</Button
-						>
-						<Button type="button" variant="ghost" size="sm" onclick={() => editor?.format()}
-							>{t('Format')}</Button
-						>
+						<Button type="button" variant="ghost" size="sm" onclick={() => (value = '')}>
+							{t('Clear')}
+						</Button>
+						<Button type="button" variant="ghost" size="sm" onclick={() => editor?.format()}>
+							{t('Format')}
+						</Button>
 					</div>
 				</div>
 
@@ -250,29 +252,35 @@
 										type="button"
 										class="block w-full truncate rounded px-2 py-1 text-start font-mono text-xs hover:bg-muted"
 										title={t('Insert {name}', { name: escapeId(c) })}
-										onclick={() => insert(escapeId(c))}>{c}</button
+										onclick={() => insert(escapeId(c))}
 									>
+										{c}
+									</button>
 								{/each}
 							{:else}
 								{#each data.tables as tb (tb.name)}
 									<Collapsible.Root>
 										<Collapsible.Trigger
 											class="block w-full truncate rounded px-2 py-1 text-start text-xs font-medium hover:bg-muted"
-											>{tb.name}</Collapsible.Trigger
 										>
+											{tb.name}
+										</Collapsible.Trigger>
 										<Collapsible.Content class="ps-3">
 											<button
 												type="button"
 												class="block w-full truncate rounded px-2 py-1 text-start font-mono text-xs text-primary hover:bg-muted"
 												onclick={() => insert(escapeId(tb.name))}
-												>{t('insert {name}', { name: escapeId(tb.name) })}</button
 											>
+												{t('insert {name}', { name: escapeId(tb.name) })}
+											</button>
 											{#each tb.columns as c (c)}
 												<button
 													type="button"
 													class="block w-full truncate rounded px-2 py-1 text-start font-mono text-xs hover:bg-muted"
-													onclick={() => insert(escapeId(c))}>{c}</button
+													onclick={() => insert(escapeId(c))}
 												>
+													{c}
+												</button>
 											{/each}
 										</Collapsible.Content>
 									</Collapsible.Root>
@@ -389,11 +397,11 @@
 		<section class="flex flex-col gap-4" aria-label={t('Results')} data-testid="sql-results">
 			{#if run.result.rolledBack}
 				<Alert variant="info" data-testid="rolled-back">
-					<AlertDescription
-						>{t(
+					<AlertDescription>
+						{t(
 							'The transaction was rolled back; DDL statements may have been committed implicitly.'
-						)}</AlertDescription
-					>
+						)}
+					</AlertDescription>
 				</Alert>
 			{/if}
 			{#if run.result.stopped}

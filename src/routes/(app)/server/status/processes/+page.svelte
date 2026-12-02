@@ -146,9 +146,9 @@
 				</Table.Row>
 			{:else}
 				<Table.Row>
-					<Table.Cell colspan={10} class="text-center text-muted-foreground"
-						>{t('No processes.')}</Table.Cell
-					>
+					<Table.Cell colspan={10} class="text-center text-muted-foreground">
+						{t('No processes.')}
+					</Table.Cell>
 				</Table.Row>
 			{/each}
 		</Table.Body>
@@ -180,8 +180,9 @@
 				}}
 			>
 				<input type="hidden" name="id" value={killTarget?.id ?? ''} />
-				<AlertDialog.Action type="submit" data-testid="kill-confirm">{t('Kill')}</AlertDialog.Action
-				>
+				<AlertDialog.Action type="submit" data-testid="kill-confirm">
+					{t('Kill')}
+				</AlertDialog.Action>
 			</form>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
