@@ -96,7 +96,7 @@
 				id="variable-edit"
 				method="POST"
 				action="?/save"
-				use:enhance={({ formData }) => {
+				{@attach enhance(({ formData }) => {
 					saving = true;
 					const name = String(formData.get('name') ?? '');
 					return async ({ result, update }) => {
@@ -113,7 +113,7 @@
 						}
 						await update({ reset: false });
 					};
-				}}
+				})}
 			>
 				<input type="hidden" name="name" value={editing ?? ''} />
 			</form>

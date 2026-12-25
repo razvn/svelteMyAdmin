@@ -175,7 +175,7 @@
 <form
 	method="POST"
 	enctype="multipart/form-data"
-	use:enhance={submit}
+	{@attach enhance(submit)}
 	class="flex flex-col gap-4"
 	aria-label={mode === 'edit' ? t('Edit rows') : t('Insert rows')}
 >
@@ -250,7 +250,7 @@
 					</Table.Header>
 					<Table.Body>
 						{#each columns as column, c (column.name)}
-							{@const cell = row.cells[c]}
+							{const cell = $derived(row.cells[c])}
 							<Table.Row data-column={column.name}>
 								<Table.Cell class="font-medium whitespace-normal" title={column.comment}>
 									{column.name}

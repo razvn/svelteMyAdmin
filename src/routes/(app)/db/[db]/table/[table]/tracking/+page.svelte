@@ -149,7 +149,7 @@
 														class="font-mono text-xs break-all whitespace-pre-wrap">{e.statement}</pre>
 												</Table.Cell>
 												<Table.Cell>
-													<form method="POST" action="?/deleteLog" use:enhance>
+													<form method="POST" action="?/deleteLog" {@attach enhance()}>
 														<input type="hidden" name="version" value={data.version} />
 														<input type="hidden" name="which" value={log.key} />
 														<input type="hidden" name="id" value={e.id} />
@@ -192,7 +192,7 @@
 							<Download />
 							{t('SQL dump (file download)')}
 						</Button>
-						<form method="POST" action="?/execute" use:enhance class="contents">
+						<form method="POST" action="?/execute" {@attach enhance()} class="contents">
 							<input type="hidden" name="version" value={data.version} />
 							<input type="hidden" name="logtype" value={data.filter.logtype} />
 							<input type="hidden" name="date_from" value={data.filter.from} />
@@ -321,7 +321,7 @@
 											<form
 												method="POST"
 												action={v.active ? '?/deactivate' : '?/activate'}
-												use:enhance
+												{@attach enhance()}
 												class="contents"
 											>
 												<input type="hidden" name="version" value={v.version} />
@@ -329,7 +329,12 @@
 													{v.active ? t('Deactivate') : t('Activate')}
 												</Button>
 											</form>
-											<form method="POST" action="?/deleteVersion" use:enhance class="contents">
+											<form
+												method="POST"
+												action="?/deleteVersion"
+												{@attach enhance()}
+												class="contents"
+											>
 												<input type="hidden" name="version" value={v.version} />
 												<Button
 													type="submit"

@@ -141,7 +141,7 @@
 					method="POST"
 					action="?/import"
 					enctype="multipart/form-data"
-					use:enhance
+					{@attach enhance()}
 					class="flex flex-col gap-4"
 					data-testid="import-form"
 				>
@@ -252,12 +252,12 @@
 			bind:this={resetForm}
 			method="POST"
 			action="?/reset"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				return async ({ update }) => {
 					await update();
 					resetOpen = false;
 				};
-			}}
+			})}
 		></form>
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel>{t('Cancel')}</AlertDialog.Cancel>

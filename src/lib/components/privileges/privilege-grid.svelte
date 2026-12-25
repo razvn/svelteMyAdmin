@@ -71,7 +71,7 @@
 	</div>
 
 	{#each groups as group (group.group)}
-		{@const names = group.items.map((p) => p.name)}
+		{const names = $derived(group.items.map((p) => p.name))}
 		<fieldset class="grid gap-3 rounded-lg border p-4" data-group={group.group}>
 			<legend class="flex items-center gap-2 px-1 text-sm font-semibold">
 				<Checkbox
@@ -86,7 +86,7 @@
 			</legend>
 			<div class="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 xl:grid-cols-3">
 				{#each group.items as p (p.name)}
-					{@const id = `${idPrefix}-${slug(p.name)}`}
+					{const id = $derived(`${idPrefix}-${slug(p.name)}`)}
 					<div class="flex items-start gap-2">
 						<Checkbox
 							{id}

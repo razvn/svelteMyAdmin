@@ -106,11 +106,10 @@
 				method="POST"
 				action="?/createRole"
 				class="flex flex-wrap items-center gap-2 px-5"
-				use:enhance={() =>
-					async ({ update }) => {
-						await update({ reset: true });
-						name = '';
-					}}
+				{@attach enhance(() => async ({ update }) => {
+					await update({ reset: true });
+					name = '';
+				})}
 			>
 				<Input
 					name="role_name"
@@ -133,11 +132,10 @@
 	bind:this={dropForm}
 	method="POST"
 	action="?/dropRole"
-	use:enhance={() =>
-		async ({ update }) => {
-			await update({ reset: false });
-			toDrop = null;
-		}}
+	{@attach enhance(() => async ({ update }) => {
+		await update({ reset: false });
+		toDrop = null;
+	})}
 >
 	{#if toDrop}<input type="hidden" name="role" value="{toDrop.name}|{toDrop.host}" />{/if}
 </form>

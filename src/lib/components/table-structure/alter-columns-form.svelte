@@ -145,7 +145,7 @@
 	{/if}
 {/snippet}
 
-<form method="POST" action="?/{mode}" class="flex flex-col gap-6" use:enhance={submit}>
+<form method="POST" action="?/{mode}" class="flex flex-col gap-6" {@attach enhance(submit)}>
 	<input type="hidden" name="payload" value={JSON.stringify(payload)} />
 
 	{#if error}

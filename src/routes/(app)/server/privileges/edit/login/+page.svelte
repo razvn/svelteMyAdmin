@@ -57,13 +57,13 @@
 				autocomplete="off"
 				class="flex flex-col gap-6"
 				data-testid="login-form"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					submitting = true;
 					return async ({ update }) => {
 						await update({ reset: false });
 						submitting = false;
 					};
-				}}
+				})}
 			>
 				<Card.Root>
 					<Card.Header>
@@ -137,13 +137,13 @@
 				autocomplete="off"
 				class="flex flex-col gap-6"
 				data-testid="password-form"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					submitting = true;
 					return async ({ update }) => {
 						await update({ reset: false });
 						submitting = false;
 					};
-				}}
+				})}
 			>
 				<Card.Root>
 					<Card.Header><Card.Title>{t('Change password')}</Card.Title></Card.Header>

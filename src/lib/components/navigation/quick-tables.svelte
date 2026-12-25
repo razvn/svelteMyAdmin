@@ -53,8 +53,8 @@
 	<Sidebar.GroupContent>
 		<Sidebar.Menu aria-label={t('Recent and favorite tables')}>
 			{#each sections as s (s.id)}
-				{@const isOpen = open[s.id] === true}
-				{@const regionId = `quick-${s.id}`}
+				{const isOpen = $derived(open[s.id] === true)}
+				{const regionId = $derived(`quick-${s.id}`)}
 				<Sidebar.MenuItem data-testid="nav-{s.id}">
 					<button
 						type="button"

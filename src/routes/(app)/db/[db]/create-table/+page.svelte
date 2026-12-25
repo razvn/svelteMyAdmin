@@ -69,7 +69,7 @@
 		method="POST"
 		action="?/create"
 		class="flex flex-col gap-6"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			saving = true;
 			error = '';
 			return async ({ result }) => {
@@ -85,7 +85,7 @@
 					error = t('Unexpected error while creating the table.');
 				}
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="definition" value={definition} />
 

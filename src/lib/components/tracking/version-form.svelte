@@ -32,7 +32,13 @@
 			: checked.filter((n) => n !== name));
 </script>
 
-<form method="POST" {action} use:enhance class="flex flex-col gap-4" data-testid="version-form">
+<form
+	method="POST"
+	{action}
+	{@attach enhance()}
+	class="flex flex-col gap-4"
+	data-testid="version-form"
+>
 	{#each hidden as h (h.name + h.value)}
 		<input type="hidden" name={h.name} value={h.value} />
 	{/each}

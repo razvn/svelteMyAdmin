@@ -31,13 +31,13 @@
 	method="POST"
 	action="?/collation"
 	class="grid gap-2"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		saving = true;
 		return async ({ update }) => {
 			await update({ reset: false });
 			saving = false;
 		};
-	}}
+	})}
 >
 	<Label for="collation_connection">{t('Server connection collation')}</Label>
 	<div class="flex gap-2">

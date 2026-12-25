@@ -442,7 +442,7 @@
 			method="POST"
 			action="?/delete"
 			bind:this={deleteForm}
-			use:enhance={() => {
+			{@attach enhance(() => {
 				deleteBusy = true;
 				return async ({ result, update }) => {
 					deleteBusy = false;
@@ -459,7 +459,7 @@
 						await update();
 					}
 				};
-			}}
+			})}
 		>
 			{#each deleting ?? [] as i (i)}
 				<input type="hidden" name="where" value={data.rows[i].where} />

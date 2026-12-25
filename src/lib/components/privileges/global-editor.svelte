@@ -38,13 +38,13 @@
 <form
 	method="POST"
 	class="flex flex-col gap-6"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		submitting = true;
 		return async ({ update }) => {
 			await update({ reset: false });
 			submitting = false;
 		};
-	}}
+	})}
 >
 	<Card.Root>
 		<Card.Header><Card.Title>{t('Global privileges')}</Card.Title></Card.Header>

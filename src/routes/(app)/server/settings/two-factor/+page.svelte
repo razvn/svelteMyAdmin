@@ -75,7 +75,7 @@
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<form method="POST" action="?/remove" class="grid max-w-md gap-4" use:enhance>
+				<form method="POST" action="?/remove" class="grid max-w-md gap-4" {@attach enhance()}>
 					<input type="hidden" name="2fa_step" value="confirm" />
 					<ChallengeFields view={confirmView} idPrefix="confirm-2fa" />
 					{#if confirmView.backend !== 'WebAuthn' && confirmView.backend !== 'invalid'}
@@ -94,7 +94,7 @@
 			</Card.Header>
 			<Card.Content class="grid gap-4 text-sm">
 				<p>{t(data.backend.description)}</p>
-				<form method="POST" action="?/remove" use:enhance>
+				<form method="POST" action="?/remove" {@attach enhance()}>
 					<Button type="submit" variant="secondary">
 						{t('Disable two-factor authentication')}
 					</Button>
@@ -107,7 +107,7 @@
 				<Card.Title>{t('Configure two-factor authentication')}</Card.Title>
 			</Card.Header>
 			<Card.Content>
-				<form method="POST" action="?/configure" class="grid max-w-md gap-4" use:enhance>
+				<form method="POST" action="?/configure" class="grid max-w-md gap-4" {@attach enhance()}>
 					<input type="hidden" name="2fa_configure" value={configuring} />
 					<input type="hidden" name="2fa_step" value="confirm" />
 					<SetupFields view={setupView} />
@@ -123,7 +123,7 @@
 				<Card.Title>{t('Configure two-factor authentication')}</Card.Title>
 			</Card.Header>
 			<Card.Content>
-				<form method="POST" action="?/configure" class="grid gap-4" use:enhance>
+				<form method="POST" action="?/configure" class="grid gap-4" {@attach enhance()}>
 					<RadioGroup.Root name="2fa_configure" bind:value={choice} class="gap-4">
 						{#each data.backends.filter((b) => b.id !== '') as b (b.id)}
 							<div class="flex items-start gap-3">

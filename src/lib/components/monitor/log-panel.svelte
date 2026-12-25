@@ -262,7 +262,7 @@
 					</Table.Header>
 					<Table.Body>
 						{#each result.rows as r, i (i)}
-							{@const sql = result.type === 'slow' ? r.sql_text : r.argument}
+							{const sql = $derived(result.type === 'slow' ? r.sql_text : r.argument)}
 							<Table.Row>
 								<Table.Cell>{result.type === 'slow' ? r.start_time : r.event_time}</Table.Cell>
 								<Table.Cell>{r.count}</Table.Cell>

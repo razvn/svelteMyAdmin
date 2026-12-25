@@ -107,7 +107,7 @@
 					<Card.Description>{t('User group menu assignments')}</Card.Description>
 				</Card.Header>
 				<Card.Content>
-					<form method="POST" action="?/save" use:enhance class="flex flex-col gap-5">
+					<form method="POST" action="?/save" {@attach enhance()} class="flex flex-col gap-5">
 						<input type="hidden" name="mode" value={editing ? 'edit' : 'add'} />
 						{#if editing}
 							<input type="hidden" name="userGroup" value={editing.name} />
@@ -260,14 +260,14 @@
 			bind:this={deleteForm}
 			method="POST"
 			action="?/delete"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				deleting = true;
 				return async ({ update }) => {
 					await update();
 					deleting = false;
 					deleteTarget = null;
 				};
-			}}
+			})}
 		>
 			<input type="hidden" name="userGroup" value={deleteTarget ?? ''} />
 		</form>

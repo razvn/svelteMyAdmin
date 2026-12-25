@@ -371,7 +371,7 @@
 				onclick: () => void,
 				disabled = false
 			)}
-				{@const Icon = icon}
+				{const Icon = $derived(icon)}
 				<Button
 					variant={active ? 'secondary' : 'ghost'}
 					size={view.pinText ? 'sm' : 'icon-sm'}
@@ -445,8 +445,7 @@
 		</div>
 
 		<div
-			class="flex gap-3"
-			class:flex-row-reverse={view.sideMenu}
+			class={['flex gap-3', view.sideMenu && 'flex-row-reverse']}
 			style:height={view.fullScreen ? 'calc(100vh - 96px)' : 'max(520px, calc(100vh - 360px))'}
 		>
 			<aside

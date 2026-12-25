@@ -95,7 +95,7 @@
 		{/if}
 
 		{#if data.editing}
-			{@const editing = data.editing}
+			{const editing = $derived(data.editing)}
 			{#key JSON.stringify( [data.dbname, data.tablename, editing.initial, editing.columnPrivileges] )}
 				<ScopedEditor
 					server={data.server}

@@ -196,14 +196,14 @@
 			class="flex flex-col gap-4 p-4"
 			bind:this={formEl}
 			data-testid="sql-form"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				running = true;
 				return async ({ update }) => {
 					running = false;
 					await update({ reset: false });
 					historyKey++;
 				};
-			}}
+			})}
 		>
 			<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
 				<div class="flex min-w-0 flex-col gap-2">

@@ -27,7 +27,7 @@
 </script>
 
 {#each [{ action: '?/centralAdd', label: N_('Add to central columns') }, { action: '?/centralRemove', label: N_('Remove from central columns') }] as item (item.action)}
-	<form method="POST" action={item.action} use:enhance={submit} class="contents">
+	<form method="POST" action={item.action} {@attach enhance(submit)} class="contents">
 		{#each selected as name (name)}
 			<input type="hidden" name="column" value={name} />
 		{/each}

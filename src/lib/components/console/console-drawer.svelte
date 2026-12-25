@@ -223,7 +223,7 @@
 									{summary(s)}
 								</p>
 								{#if s.ok && s.resultSets[0] && s.resultSets[0].rows.length}
-									{@const set = s.resultSets[0]}
+									{const set = $derived(s.resultSets[0])}
 									<div class="mt-1 max-w-full overflow-auto rounded-lg border">
 										<table class="w-full text-xs" data-testid="console-table">
 											<thead class="bg-muted text-start">

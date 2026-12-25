@@ -71,7 +71,7 @@
 								method="POST"
 								action={namedAction(page.url.search, 'revoke')}
 								class="contents"
-								use:enhance
+								{@attach enhance()}
 							>
 								{#each Object.entries(row.fields) as [name, value] (name)}
 									<input type="hidden" {name} {value} />

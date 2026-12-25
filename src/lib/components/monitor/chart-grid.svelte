@@ -98,8 +98,8 @@
 
 <div class="grid grid-cols-1 gap-4 md:grid-cols-2 {COLS[columns]}" data-testid="chart-grid">
 	{#each charts as chart, i (chart.id)}
-		{@const h = histories[chart.id]}
-		{@const sel = band(chart)}
+		{const h = $derived(histories[chart.id])}
+		{const sel = $derived(band(chart))}
 		<Card.Root
 			class="gap-2 py-4"
 			data-testid="monitor-chart"

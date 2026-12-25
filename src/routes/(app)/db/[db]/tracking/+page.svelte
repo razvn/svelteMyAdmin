@@ -65,7 +65,12 @@
 			<Card.Root>
 				<Card.Header><Card.Title>{t('Tracked tables')}</Card.Title></Card.Header>
 				<Card.Content>
-					<form method="POST" action="?/deleteTracking" use:enhance class="flex flex-col gap-3">
+					<form
+						method="POST"
+						action="?/deleteTracking"
+						{@attach enhance()}
+						class="flex flex-col gap-3"
+					>
 						{#each selectedTracked as tbl (tbl)}
 							<input type="hidden" name="table" value={tbl} />
 						{/each}

@@ -33,7 +33,12 @@
 	/>
 	<SearchNav {db} {table} current="search" />
 
-	<form method="POST" use:enhance data-testid="table-search-form" class="flex flex-col gap-6">
+	<form
+		method="POST"
+		{@attach enhance()}
+		data-testid="table-search-form"
+		class="flex flex-col gap-6"
+	>
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>{t('Do a "query by example" (wildcard: "%")')}</Card.Title>

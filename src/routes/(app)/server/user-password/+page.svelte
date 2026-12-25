@@ -65,7 +65,7 @@
 		<form
 			method="POST"
 			autocomplete="off"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				submitting = true;
 				return async ({ update }) => {
 					await update({ reset: false });
@@ -73,7 +73,7 @@
 					pw2 = '';
 					submitting = false;
 				};
-			}}
+			})}
 		>
 			<Card.Root>
 				<Card.Content class="grid gap-5">

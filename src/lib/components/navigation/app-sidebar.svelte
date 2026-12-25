@@ -74,7 +74,7 @@
 			<Sidebar.GroupContent>
 				<Sidebar.Menu aria-label={t('Quick links')}>
 					{#each links as link (link.label)}
-						{@const active = link.match(pathname)}
+						{const active = $derived(link.match(pathname))}
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton isActive={active}>
 								{#snippet child({ props })}

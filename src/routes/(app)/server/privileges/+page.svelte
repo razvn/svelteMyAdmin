@@ -227,7 +227,7 @@
 						method="POST"
 						action="?/drop"
 						id="usersForm"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							dropping = true;
 							return async ({ result, update }) => {
 								if (result.type === 'success') {
@@ -238,7 +238,7 @@
 								dropping = false;
 								confirmOpen = false;
 							};
-						}}
+						})}
 					>
 						{#each selected as value (value)}
 							<input type="hidden" name="selected_usr" {value} />
@@ -470,7 +470,7 @@
 					)}
 					{#if data.caps.canReload}
 						{t('In this case, you should reload the privileges before you continue.')}
-						<form method="POST" action="?/flush" use:enhance class="contents">
+						<form method="POST" action="?/flush" {@attach enhance()} class="contents">
 							<Button type="submit" variant="outline" size="sm" data-testid="flush-privileges">
 								<RefreshCw />
 								{t('Reload privileges')}
@@ -567,7 +567,7 @@
 			method="POST"
 			action="?/setGroup"
 			class="flex flex-col gap-4"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				savingGroup = true;
 				return async ({ result, update }) => {
 					await update();
@@ -577,7 +577,7 @@
 						groupDialog = null;
 					}
 				};
-			}}
+			})}
 		>
 			<input type="hidden" name="username" value={groupDialog?.username ?? ''} />
 			<NativeSelect name="usergroup" value={groupDialog?.group ?? ''} aria-label={t('User group')}>

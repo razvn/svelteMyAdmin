@@ -102,11 +102,10 @@
 				<form
 					method="POST"
 					action="?/delete"
-					use:enhance={() =>
-						async ({ update }) => {
-							await update();
-							selected = [];
-						}}
+					{@attach enhance(() => async ({ update }) => {
+						await update();
+						selected = [];
+					})}
 					class="flex flex-col gap-3"
 				>
 					{#each selected as name (name)}
@@ -210,11 +209,10 @@
 				<form
 					method="POST"
 					action="?/save"
-					use:enhance={() =>
-						async ({ update, result }) => {
-							await update();
-							if (result.type === 'success') editing = null;
-						}}
+					{@attach enhance(() => async ({ update, result }) => {
+						await update();
+						if (result.type === 'success') editing = null;
+					})}
 				>
 					<input
 						type="hidden"
@@ -246,11 +244,10 @@
 			<form
 				method="POST"
 				action="?/save"
-				use:enhance={() =>
-					async ({ update, result }) => {
-						await update();
-						if (result.type === 'success') newCol = [newColumn()];
-					}}
+				{@attach enhance(() => async ({ update, result }) => {
+					await update();
+					if (result.type === 'success') newCol = [newColumn()];
+				})}
 			>
 				<input
 					type="hidden"
@@ -296,11 +293,10 @@
 					<form
 						method="POST"
 						action="?/addFromTable"
-						use:enhance={() =>
-							async ({ update }) => {
-								await update();
-								picked = [];
-							}}
+						{@attach enhance(() => async ({ update }) => {
+							await update();
+							picked = [];
+						})}
 						class="flex flex-col gap-3"
 						data-testid="central-from-table"
 					>

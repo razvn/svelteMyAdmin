@@ -341,7 +341,7 @@
 {/snippet}
 
 {#snippet depForm(tbl: NormalizationTable, scope: 'pk' | 'nonpk')}
-	{@const candidates = scope === 'pk' ? tbl.pk : nonPk(tbl)}
+	{const candidates = $derived(scope === 'pk' ? tbl.pk : nonPk(tbl))}
 	{#each nonPk(tbl) as col (col)}
 		<div class="flex flex-col gap-2 rounded-lg border p-3" data-testid="dep-{tbl.table}-{col}">
 			<p class="text-sm font-medium">{t("'{column}' depends on:", { column: col })}</p>

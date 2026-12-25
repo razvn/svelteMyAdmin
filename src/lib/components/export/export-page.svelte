@@ -204,7 +204,7 @@
 </svelte:head>
 
 {#snippet optionControl(p: PluginInfo, o: ExportOption)}
-	{@const name = `${p.id}_${o.name}`}
+	{const name = $derived(`${p.id}_${o.name}`)}
 	{#if o.kind === 'bool'}
 		<div class="flex items-start gap-2">
 			<Checkbox id={name} {name} value="something" bind:checked={bools[name]} class="mt-0.5" />

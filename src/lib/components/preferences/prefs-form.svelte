@@ -46,13 +46,13 @@
 	novalidate
 	class="flex flex-col gap-6"
 	data-testid="prefs-form"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		submitting = true;
 		return async ({ update }) => {
 			await update({ reset: false });
 			submitting = false;
 		};
-	}}
+	})}
 >
 	{#if message}
 		<Alert variant="destructive" role="alert"><AlertDescription>{message}</AlertDescription></Alert>
@@ -73,7 +73,7 @@
 			</Card.Header>
 			<Card.Content class="flex flex-col divide-y">
 				{#each section.fields as f (f.path)}
-					{@const id = inputId(f)}
+					{const id = $derived(inputId(f))}
 					<div
 						class="grid gap-2 py-3 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:gap-6 {isDirty(
 							f

@@ -356,13 +356,12 @@
 					method="POST"
 					action="?/save"
 					class="flex items-end gap-2"
-					use:enhance={() =>
-						async ({ result, update: apply }) => {
-							if (result.type === 'success') toast.success(t('Search saved.'));
-							else if (result.type === 'failure')
-								toast.error(String(result.data?.searchError ?? t('Could not save.')));
-							await apply({ reset: false });
-						}}
+					{@attach enhance(() => async ({ result, update: apply }) => {
+						if (result.type === 'success') toast.success(t('Search saved.'));
+						else if (result.type === 'failure')
+							toast.error(String(result.data?.searchError ?? t('Could not save.')));
+						await apply({ reset: false });
+					})}
 				>
 					<input type="hidden" name="data" value={searchData} />
 					<input type="hidden" name="id" value={searchId} />
@@ -383,14 +382,13 @@
 					<form
 						method="POST"
 						action="?/delete"
-						use:enhance={() =>
-							async ({ result, update: apply }) => {
-								if (result.type === 'success') {
-									toast.success(t('Search deleted.'));
-									searchId = '';
-								}
-								await apply({ reset: false });
-							}}
+						{@attach enhance(() => async ({ result, update: apply }) => {
+							if (result.type === 'success') {
+								toast.success(t('Search deleted.'));
+								searchId = '';
+							}
+							await apply({ reset: false });
+						})}
 					>
 						<input type="hidden" name="id" value={searchId} />
 						<Button type="submit" variant="outline" class="text-destructive">

@@ -48,13 +48,13 @@
 	action={namedAction(page.url.search, 'save')}
 	class="flex flex-col gap-6"
 	data-testid="scoped-editor"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		submitting = true;
 		return async ({ update }) => {
 			await update({ reset: false });
 			submitting = false;
 		};
-	}}
+	})}
 >
 	{#each Object.entries(hidden) as [name, values] (name)}
 		{#each values as value, i (i)}

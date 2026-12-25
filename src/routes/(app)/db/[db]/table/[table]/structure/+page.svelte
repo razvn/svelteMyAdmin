@@ -307,7 +307,7 @@
 					</Table.Header>
 					<Table.Body>
 						{#each data.columns as c (c.def.name)}
-							{@const f = flags[c.def.name]}
+							{const f = $derived(flags[c.def.name])}
 							<Table.Row data-testid="column-row-{c.def.name}">
 								{#if !readOnly}
 									<Table.Cell>

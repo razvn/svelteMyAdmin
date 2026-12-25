@@ -89,9 +89,10 @@
 	data-table={table.name}
 >
 	<div
-		class="flex cursor-move touch-none items-center gap-1 rounded-t-lg border-b bg-primary-soft px-2 text-sm font-semibold text-primary"
-		class:rounded-b-lg={collapsed}
-		class:border-b-0={collapsed}
+		class={cn(
+			'flex cursor-move touch-none items-center gap-1 rounded-t-lg border-b bg-primary-soft px-2 text-sm font-semibold text-primary',
+			collapsed && 'rounded-b-lg border-b-0'
+		)}
 		style:height="{HEADER_H}px"
 		role="presentation"
 		data-testid="designer-header-{table.name}"
@@ -138,8 +139,11 @@
 						{/if}
 					</span>
 					<span
-						class={cn('truncate font-mono', column.primary && 'underline')}
-						class:font-semibold={table.displayField === column.name}
+						class={cn(
+							'truncate font-mono',
+							column.primary && 'underline',
+							table.displayField === column.name && 'font-semibold'
+						)}
 					>
 						{column.name}
 					</span>

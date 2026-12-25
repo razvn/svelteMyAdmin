@@ -172,12 +172,12 @@
 			<form
 				method="POST"
 				action="?/kill"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					return async ({ update }) => {
 						await update();
 						killOpen = false;
 					};
-				}}
+				})}
 			>
 				<input type="hidden" name="id" value={killTarget?.id ?? ''} />
 				<AlertDialog.Action type="submit" data-testid="kill-confirm">

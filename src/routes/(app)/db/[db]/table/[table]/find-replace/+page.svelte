@@ -42,13 +42,13 @@
 		method="POST"
 		action="?/preview"
 		data-testid="find-replace-form"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			busy = true;
 			return async ({ update }) => {
 				await update({ reset: false });
 				busy = false;
 			};
-		}}
+		})}
 	>
 		<Card.Root>
 			<Card.Header>

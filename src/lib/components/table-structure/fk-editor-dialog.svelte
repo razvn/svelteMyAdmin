@@ -144,7 +144,7 @@
 			</Dialog.Description>
 		</Dialog.Header>
 
-		<form method="POST" action="?/saveFk" class="flex flex-col gap-4" use:enhance={submit}>
+		<form method="POST" action="?/saveFk" class="flex flex-col gap-4" {@attach enhance(submit)}>
 			<input
 				type="hidden"
 				name="payload"

@@ -268,7 +268,7 @@
 			method="POST"
 			action={resultsAction}
 			class="hidden"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				deleting = true;
 				return async ({ result, update }) => {
 					if (result.type === 'success') {
@@ -285,7 +285,7 @@
 					deleting = false;
 					deleteOpen = false;
 				};
-			}}
+			})}
 		>
 			<input type="hidden" name="table" value={deleteTarget?.table ?? ''} />
 		</form>

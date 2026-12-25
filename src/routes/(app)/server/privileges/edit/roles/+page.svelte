@@ -47,7 +47,7 @@
 		<form
 			method="POST"
 			action={namedAction(page.url.search, 'defaults')}
-			use:enhance
+			{@attach enhance()}
 			data-testid="roles-form"
 		>
 			{#each defaults.filter((d) => data.granted.some((g) => value(g) === d)) as d (d)}
@@ -136,7 +136,7 @@
 						method="POST"
 						action={namedAction(page.url.search, 'grant')}
 						class="flex flex-wrap items-center gap-3"
-						use:enhance
+						{@attach enhance()}
 						data-testid="grant-role-form"
 					>
 						<NativeSelect name="role" aria-label={t('Role')}>

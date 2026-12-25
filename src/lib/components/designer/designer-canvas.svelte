@@ -212,7 +212,7 @@
 		<svg class="pointer-events-none absolute top-0 left-0 overflow-visible" width="1" height="1">
 			{#if view.relationLines}
 				{#each lines as { relation, route } (relation.id)}
-					{@const active = selectedRelation === relation.id}
+					{const active = $derived(selectedRelation === relation.id)}
 					<g
 						class={active ? 'text-destructive' : 'text-primary'}
 						data-testid="designer-relation"

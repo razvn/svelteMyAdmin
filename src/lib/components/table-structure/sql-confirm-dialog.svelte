@@ -82,7 +82,7 @@
 				<Alert.Description>{error}</Alert.Description>
 			</Alert.Root>
 		{/if}
-		<form method="POST" action="?/{action}" use:enhance={submit}>
+		<form method="POST" action="?/{action}" {@attach enhance(submit)}>
 			<input type="hidden" name="payload" value={JSON.stringify(payload)} />
 			<Dialog.Footer>
 				<Button type="button" variant="outline" onclick={() => (open = false)}>

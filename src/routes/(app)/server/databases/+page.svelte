@@ -139,7 +139,7 @@
 						method="POST"
 						action="?/create"
 						class="flex flex-wrap items-center gap-2"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							creating = true;
 							return async ({ result, update }) => {
 								if (result.type === 'success') {
@@ -150,7 +150,7 @@
 								await update();
 								creating = false;
 							};
-						}}
+						})}
 					>
 						<Input
 							name="new_db"
@@ -277,7 +277,7 @@
 				id="dbStatsForm"
 				method="POST"
 				action="?/drop"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					dropping = true;
 					return async ({ result, update }) => {
 						if (result.type === 'success') {
@@ -297,7 +297,7 @@
 						dropping = false;
 						confirmOpen = false;
 					};
-				}}
+				})}
 			>
 				{#each droppable as name (name)}
 					<input type="hidden" name="selected_dbs" value={name} />
@@ -349,7 +349,7 @@
 								{#if data.statistics && db.stats}
 									{#each STAT_HEADERS as h (h.key)}
 										{#if h.bytes}
-											{@const v = formatByteDown(db.stats[h.key], 3, 1)}
+											{const v = $derived(formatByteDown(db.stats[h.key], 3, 1))}
 											<Table.Cell
 												class="pe-1 text-right tabular-nums"
 												title={String(db.stats[h.key])}
@@ -387,7 +387,7 @@
 							{#if data.statistics && data.totals}
 								{#each STAT_HEADERS as h (h.key)}
 									{#if h.bytes}
-										{@const v = formatByteDown(data.totals[h.key], 3, 1)}
+										{const v = $derived(formatByteDown(data.totals[h.key], 3, 1))}
 										<Table.Cell class="pe-1 text-right font-semibold tabular-nums">
 											{v?.[0]}
 										</Table.Cell>

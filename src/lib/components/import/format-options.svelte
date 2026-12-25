@@ -26,7 +26,7 @@
 {:else}
 	<div class="grid gap-4 sm:grid-cols-2" data-testid="format-options">
 		{#each defs as o (o.name)}
-			{@const id = `opt-${format}-${o.name}`}
+			{const id = $derived(`opt-${format}-${o.name}`)}
 			{#if o.kind === 'bool'}
 				<div class="flex items-start gap-2 sm:col-span-2">
 					<Checkbox

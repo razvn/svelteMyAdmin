@@ -81,7 +81,7 @@
 </script>
 
 {#if column.inputTransform && !column.protected && column.inputTransform.widget !== 'default'}
-	{@const widget = column.inputTransform.widget}
+	{const widget = $derived(column.inputTransform.widget)}
 	{#if widget === 'text'}
 		<Input
 			{name}

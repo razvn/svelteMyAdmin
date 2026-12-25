@@ -384,9 +384,10 @@
 				</Table.Header>
 				<Table.Body>
 					{#each visible as tbl (tbl.name)}
-						{@const size =
-							tbl.size === null ? null : fmt.byteDown(tbl.size, 3, tbl.size > 0 ? 1 : 0)}
-						{@const over = tbl.overhead > 0 ? fmt.byteDown(tbl.overhead, 3, 1) : null}
+						{const size = $derived(
+							tbl.size === null ? null : fmt.byteDown(tbl.size, 3, tbl.size > 0 ? 1 : 0)
+						)}
+						{const over = $derived(tbl.overhead > 0 ? fmt.byteDown(tbl.overhead, 3, 1) : null)}
 						<Table.Row data-testid="table-row-{tbl.name}">
 							<Table.Cell>
 								<Checkbox
@@ -588,7 +589,7 @@
 	method="POST"
 	action="?/preview"
 	class="hidden"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		busy = true;
 		return async ({ result }) => {
 			busy = false;
@@ -601,7 +602,7 @@
 				toast.error(errorMsg);
 			}
 		};
-	}}
+	})}
 >
 	{@render hiddenFields()}
 </form>
@@ -610,7 +611,7 @@
 	method="POST"
 	action="?/run"
 	class="hidden"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		busy = true;
 		return async ({ result, update }) => {
 			busy = false;
@@ -647,7 +648,7 @@
 				await update({ reset: false });
 			}
 		};
-	}}
+	})}
 >
 	{@render hiddenFields()}
 </form>

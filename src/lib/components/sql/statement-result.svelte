@@ -206,7 +206,9 @@
 </script>
 
 {#snippet pager(p: NonNullable<Extract<StatementResult, { ok: true }>['pagination']>)}
-	{@const last = p.total === null ? null : Math.max(0, Math.floor((p.total - 1) / p.size) * p.size)}
+	{const last = $derived(
+		p.total === null ? null : Math.max(0, Math.floor((p.total - 1) / p.size) * p.size)
+	)}
 	<div class="flex items-center gap-1" role="navigation" aria-label={t('Pagination')}>
 		<Button
 			variant="outline"
@@ -248,7 +250,7 @@
 {/snippet}
 
 {#snippet resultTable(set: ResultSetData, interactive: boolean)}
-	{@const sortable = interactive && !!simple}
+	{const sortable = $derived(interactive && !!simple)}
 	{#snippet rowActions({ row }: { row: number })}
 		<RowAction
 			icon={Pencil}
@@ -287,14 +289,14 @@
 <Card.Root class="gap-0 py-0" data-testid="statement-result" data-index={statement.index}>
 	<div class="flex flex-col gap-3 p-4">
 		{#if statement.ok}
-			{@const first = statement.resultSets[0]}
+			{const first = $derived(statement.resultSets[0])}
 			<Alert variant="success" data-testid="statement-message">
 				<AlertDescription>
 					{#if first}
 						{#if first.rows.length === 0}
 							{t(EMPTY_RESULT_MESSAGE)} ({queryTook(statement.durationMs, i18n)})
 						{:else}
-							{@const from = statement.pagination?.pos ?? 0}
+							{const from = $derived(statement.pagination?.pos ?? 0)}
 							{showingRowsMessage(
 								{
 									from,

@@ -73,13 +73,13 @@
 				<form
 					method="POST"
 					class="grid gap-4"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						submitting = true;
 						return async ({ update }) => {
 							await update({ reset: false });
 							submitting = false;
 						};
-					}}
+					})}
 				>
 					{#if data.expired && !form?.error}
 						<Alert.Root data-testid="login-expired">

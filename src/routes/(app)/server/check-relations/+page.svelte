@@ -123,13 +123,13 @@
 					method="POST"
 					action={status.reachable ? '?/fixTables' : '?/createPmadb'}
 					class="flex flex-wrap items-center gap-3"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						busy = true;
 						return async ({ update }) => {
 							await update();
 							busy = false;
 						};
-					}}
+					})}
 				>
 					<Button type="submit" disabled={busy} data-testid="create-storage">
 						{status.reachable
@@ -142,13 +142,13 @@
 					method="POST"
 					action="?/fixCurrent"
 					class="flex flex-wrap items-center gap-3"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						busy = true;
 						return async ({ update }) => {
 							await update({ reset: false });
 							busy = false;
 						};
-					}}
+					})}
 				>
 					<label class="text-sm" for="fix-db">{t('Create the tables in another database')}</label>
 					<NativeSelect id="fix-db" name="db" value={data.currentDb} aria-label={t('Database')}>

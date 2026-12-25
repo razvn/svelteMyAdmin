@@ -177,7 +177,7 @@
 	{/if}
 	{#if showLeft}<Table.Head class="w-px"></Table.Head>{/if}
 	{#each visible as { column } (column.name)}
-		{@const numeric = isNumericKind(column.kind)}
+		{const numeric = $derived(isNumericKind(column.kind))}
 		<Table.Head
 			scope="col"
 			class={cn(numeric && 'text-end')}
@@ -287,9 +287,9 @@
 								</Table.Cell>
 							{/if}
 							{#each visible as { column, index: c } (column.name)}
-								{@const cell = cellAt(r, c)}
-								{@const tv = transformedAt(r, c)}
-								{@const isEditing = editing?.row === r && editing?.col === c}
+								{const cell = $derived(cellAt(r, c))}
+								{const tv = $derived(transformedAt(r, c))}
+								{const isEditing = $derived(editing?.row === r && editing?.col === c)}
 								<Table.Cell
 									class={cn(
 										'max-w-md',

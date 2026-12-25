@@ -47,13 +47,13 @@
 				<form
 					method="POST"
 					class="grid gap-4"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						submitting = true;
 						return async ({ update }) => {
 							await update({ reset: true });
 							submitting = false;
 						};
-					}}
+					})}
 				>
 					{#if form?.error}
 						<Alert.Root variant="destructive" data-testid="2fa-error">

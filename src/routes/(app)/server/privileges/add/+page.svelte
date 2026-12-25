@@ -119,13 +119,13 @@
 				method="POST"
 				autocomplete="off"
 				class="flex flex-col gap-6"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					submitting = true;
 					return async ({ update }) => {
 						await update({ reset: false });
 						submitting = false;
 					};
-				}}
+				})}
 			>
 				<Card.Root>
 					<Card.Header><Card.Title>{t('Login information')}</Card.Title></Card.Header>

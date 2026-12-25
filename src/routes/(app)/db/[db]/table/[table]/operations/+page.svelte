@@ -159,7 +159,7 @@
 		dangerOpen = true;
 	}
 
-	/** Shared `use:enhance` callback: records the outcome, then reloads or navigates. */
+	/** Shared `enhance` callback: records the outcome, then reloads or navigates. */
 	function submit(action: string) {
 		return () => {
 			busy = action;
@@ -302,7 +302,7 @@
 				<form
 					method="POST"
 					action="?/reorder"
-					use:enhance={submit('reorder')}
+					{@attach enhance(submit('reorder'))}
 					class="flex flex-col gap-4"
 					data-testid="reorder-form"
 				>
@@ -369,7 +369,7 @@
 				<form
 					method="POST"
 					action="?/move"
-					use:enhance={submit('move')}
+					{@attach enhance(submit('move'))}
 					class="flex flex-col gap-4"
 					data-testid="move-form"
 				>
@@ -405,7 +405,7 @@
 				<form
 					method="POST"
 					action="?/options"
-					use:enhance={submit('options')}
+					{@attach enhance(submit('options'))}
 					class="flex flex-col gap-4"
 					data-testid="options-form"
 				>
@@ -576,7 +576,7 @@
 				<form
 					method="POST"
 					action="?/copy"
-					use:enhance={submit('copy')}
+					{@attach enhance(submit('copy'))}
 					class="flex flex-col gap-4"
 					data-testid="copy-form"
 				>
@@ -634,7 +634,7 @@
 			<ul class="flex flex-col gap-1" data-testid="maintenance">
 				{#each maintenance as a (a)}
 					<li>
-						<form method="POST" action="?/maintenance" use:enhance={submit('maintenance')}>
+						<form method="POST" action="?/maintenance" {@attach enhance(submit('maintenance'))}>
 							<input type="hidden" name="action" value={a} />
 							<Button
 								type="submit"
@@ -678,7 +678,7 @@
 					bind:this={emptyForm}
 					method="POST"
 					action="?/empty"
-					use:enhance={submit('empty')}
+					{@attach enhance(submit('empty'))}
 					class="hidden"
 				>
 					<input type="hidden" name="fk_checks" value={fkChecks ? '1' : '0'} />
@@ -687,7 +687,7 @@
 					bind:this={dropForm}
 					method="POST"
 					action="?/drop"
-					use:enhance={submit('drop')}
+					{@attach enhance(submit('drop'))}
 					class="hidden"
 				>
 					<input type="hidden" name="fk_checks" value={fkChecks ? '1' : '0'} />
@@ -703,7 +703,7 @@
 				<form
 					method="POST"
 					action="?/partition"
-					use:enhance={submit('partition')}
+					{@attach enhance(submit('partition'))}
 					class="flex flex-col gap-4"
 					data-testid="partition-form"
 				>
@@ -744,7 +744,12 @@
 						<Button type="submit" disabled={busy === 'partition'}>{t('Go')}</Button>
 					</div>
 				</form>
-				<form method="POST" action="?/unpartition" use:enhance={submit('unpartition')} class="mt-3">
+				<form
+					method="POST"
+					action="?/unpartition"
+					{@attach enhance(submit('unpartition'))}
+					class="mt-3"
+				>
 					<Button
 						type="submit"
 						variant="link"

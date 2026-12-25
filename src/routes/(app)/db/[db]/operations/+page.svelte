@@ -46,7 +46,7 @@
 		}))
 	);
 
-	/** Shared `use:enhance` callback: records the outcome, then reloads or navigates. */
+	/** Shared `enhance` callback: records the outcome, then reloads or navigates. */
 	function submit(action: string) {
 		return () => {
 			busy = action;
@@ -87,7 +87,7 @@
 </script>
 
 {#snippet outcome(action: string)}
-	{@const r = results[action]}
+	{const r = $derived(results[action])}
 	{#if r}
 		<Alert
 			variant={r.ok ? 'success' : 'destructive'}
@@ -148,7 +148,12 @@
 			<Card.Root>
 				<Card.Header><Card.Title>{t('Database comment')}</Card.Title></Card.Header>
 				<Card.Content>
-					<form method="POST" action="?/comment" use:enhance={submit('comment')} class="flex gap-2">
+					<form
+						method="POST"
+						action="?/comment"
+						{@attach enhance(submit('comment'))}
+						class="flex gap-2"
+					>
 						<Input
 							name="comment"
 							value={data.comment}
@@ -199,7 +204,7 @@
 					<form
 						method="POST"
 						action="?/rename"
-						use:enhance={submit('rename')}
+						{@attach enhance(submit('rename'))}
 						class="flex flex-col gap-4"
 						data-testid="rename-form"
 					>
@@ -241,7 +246,7 @@
 						bind:this={dropForm}
 						method="POST"
 						action="?/drop"
-						use:enhance={submit('drop')}
+						{@attach enhance(submit('drop'))}
 						class="hidden"
 					></form>
 					{@render outcome('drop')}
@@ -255,7 +260,7 @@
 				<form
 					method="POST"
 					action="?/copy"
-					use:enhance={submit('copy')}
+					{@attach enhance(submit('copy'))}
 					class="flex flex-col gap-4"
 					data-testid="copy-form"
 				>
@@ -312,7 +317,7 @@
 				<form
 					method="POST"
 					action="?/collation"
-					use:enhance={submit('collation')}
+					{@attach enhance(submit('collation'))}
 					class="flex flex-col gap-4"
 					data-testid="collation-form"
 				>

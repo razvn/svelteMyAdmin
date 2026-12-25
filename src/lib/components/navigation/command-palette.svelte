@@ -139,7 +139,7 @@
 	<Command.List>
 		<Command.Empty>{t('No results found.')}</Command.Empty>
 		{#each results as item (item.id)}
-			{@const Icon = ICONS[item.kind]}
+			{const Icon = $derived(ICONS[item.kind])}
 			<Command.Item value={item.id} onSelect={() => choose(item.href)}>
 				<Icon />
 				<span>{item.label}</span>

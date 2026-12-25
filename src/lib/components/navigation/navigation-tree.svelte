@@ -83,9 +83,11 @@
 				{#if entry.kind === 'db'}
 					<DbNode name={entry.name} {nav} {navState} {currentDb} {currentTable} />
 				{:else}
-					{@const open = groupOpen(
-						entry.prefix,
-						entry.children.map((c) => c.name)
+					{const open = $derived(
+						groupOpen(
+							entry.prefix,
+							entry.children.map((c) => c.name)
+						)
 					)}
 					<Sidebar.MenuItem data-testid="nav-dbgroup-{entry.prefix}">
 						<button

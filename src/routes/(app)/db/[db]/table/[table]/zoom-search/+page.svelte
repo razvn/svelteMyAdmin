@@ -102,7 +102,7 @@
 					</Table.Header>
 					<Table.Body>
 						{#each SLOTS as k (k)}
-							{@const column = data.columns.find((c) => c.name === chosen[k]) ?? null}
+							{const column = $derived(data.columns.find((c) => c.name === chosen[k]) ?? null)}
 							{#if k === 2}
 								<Table.Row>
 									<Table.Cell
