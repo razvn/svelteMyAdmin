@@ -23,7 +23,12 @@ svelte-check
 vite
 ```
 
-Do NOT bump `typescript` to a new major (Svelte tooling lags behind TypeScript majors). Keep the current major.
+TypeScript is installed twice, on purpose:
+
+- `@typescript/native` (alias of `typescript@7.x`) type-checks the project: `svelte-check --tsgo` with
+  `@sveltejs/ts-content-mapper` (see `contentMappers` in `tsconfig.json`). Bump it freely.
+- `typescript` stays on 6.x because typescript-eslint does not accept 7.x yet (peer `<6.1.0`). Only ESLint uses it.
+  Once typescript-eslint supports 7.x: set `typescript` to 7.x, drop the alias and the `--tsgo` flag.
 
 ## 2. Run the upgrade
 
