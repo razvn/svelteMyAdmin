@@ -71,6 +71,10 @@ export function buildConnectionOptions(
 			...(server.ssl_key ? { key: readFileSync(server.ssl_key) } : {}),
 			...(server.ssl_ciphers ? { ciphers: server.ssl_ciphers } : {})
 		};
+	} else {
+		// mysql2 >= 3.26 refuses caching_sha2_password (the MySQL 8 default) over plain TCP unless this is
+		// set. phpMyAdmin (mysqlnd) fetches the key too; use `ssl` when the network path is not trusted.
+		opts.allowPublicKeyRetrieval = true;
 	}
 	return { ...opts, ...options.extra };
 }

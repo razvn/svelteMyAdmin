@@ -43,6 +43,11 @@ describe('buildConnectionOptions', () => {
 		const o = buildConnectionOptions({ ...base, ssl: true, ssl_verify: false }, 'u', 'p');
 		expect(o.ssl).toMatchObject({ rejectUnauthorized: false });
 	});
+	it('lets caching_sha2_password (MySQL 8 default) log in without TLS, and only then', () => {
+		expect(buildConnectionOptions(base, 'u', 'p').allowPublicKeyRetrieval).toBe(true);
+		const tls = buildConnectionOptions({ ...base, ssl: true }, 'u', 'p');
+		expect(tls.allowPublicKeyRetrieval).toBeUndefined();
+	});
 	it('allows opting in to multipleStatements and overrides', () => {
 		const o = buildConnectionOptions(base, 'u', 'p', {
 			multipleStatements: true,
