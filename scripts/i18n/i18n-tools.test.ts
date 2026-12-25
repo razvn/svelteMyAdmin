@@ -1,13 +1,13 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { areaOf } from './areas.ts';
 import { checkCatalogs } from './check-lib.ts';
 import { foreignHtml, stripForeignHtml } from './lib.ts';
 import { indexMo, lookup, mapPlural, normalisePrintf } from './import-lib.ts';
 import { PMA_DIR } from './lib.ts';
-import { compilePlural, parseMo } from './mo.ts';
+import { compilePlural, parseMo, type MoFile } from './mo.ts';
 import { scanSource } from './source-scan.ts';
 
 describe('source scanner', () => {
@@ -113,9 +113,14 @@ const moPath = (lang: string) => join(PMA_DIR, 'locale', lang, 'LC_MESSAGES', 'p
 const haveMo = existsSync(moPath('fr')) && existsSync(moPath('es'));
 
 describe.skipIf(!haveMo)('phpMyAdmin .mo files', () => {
-	const fr = parseMo(readFileSync(moPath('fr')));
-	const es = parseMo(readFileSync(moPath('es')));
-	const find = (mo: typeof fr, id: string) => mo.entries.find((e) => e.msgid === id && !e.context);
+	// In a hook: `skipIf` still runs this body to collect the tests, even without the files.
+	let fr: MoFile;
+	let es: MoFile;
+	beforeAll(() => {
+		fr = parseMo(readFileSync(moPath('fr')));
+		es = parseMo(readFileSync(moPath('es')));
+	});
+	const find = (mo: MoFile, id: string) => mo.entries.find((e) => e.msgid === id && !e.context);
 
 	it('parses headers and plural forms', () => {
 		expect(fr.header['Content-Type']).toMatch(/UTF-8/i);
